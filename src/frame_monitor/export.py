@@ -6,7 +6,7 @@ import cadquery as cq
 from .config import CONFIG
 from .assembly import components
 from .geometry import first_arm,second_arm
-from . import parts as cad_parts,wrist
+from . import parts as cad_parts,wrist,mount_v011
 
 
 def printable_parts():
@@ -16,7 +16,9 @@ def printable_parts():
             ('V010_relieved_camera_shell',wrist.shell()),
             ('V010_wrist_adapter',wrist.adapter()),
             ('V004_removable_camera_bezel',cad_parts.camera_bezel()),
-            ('V010_mount_plate',cad_parts.reinforced_base_plate())]
+            ('V011_extended_mount_plate',mount_v011.plate()),
+            ('V011_M3_captive_slide_anchor',mount_v011.anchor()),
+            ('V011_M4_base_nut_thumbwheel',mount_v011.base_thumbwheel())]
 
 
 def build(root:Path):
@@ -24,22 +26,22 @@ def build(root:Path):
     for folder in ('step','stl','docs','previews'):
         (root/folder).mkdir(exist_ok=True,parents=True)
     for name,shape in printable_parts():
-        if not name.startswith("V010_"): continue
+        if not name.startswith(("V010_", "V011_")): continue
         assert shape.isValid() and len(shape.Solids())==1,name
         cq.exporters.export(shape,str(root/'step'/f'{name}.step'))
         cq.exporters.export(shape,str(root/'stl'/f'{name}.stl'),tolerance=.08,angularTolerance=.12)
     parts=components()
-    assembly=cq.Assembly(name='ESP32_CAM_MB_4040_UNIFIED_V010')
+    assembly=cq.Assembly(name='ESP32_CAM_MB_4040_UNIFIED_V011')
     for name,shape,color,kind in parts:
         assert shape.isValid(),name
         assembly.add(shape,name=name,color=cq.Color(*color))
-    assembly.save(str(root/'step'/'COMPLETE_4040_ESP32_CAM_MB_ASSEMBLY_V010.step'),exportType='STEP')
+    assembly.save(str(root/'step'/'COMPLETE_4040_ESP32_CAM_MB_ASSEMBLY_V011.step'),exportType='STEP')
     manifest={
       'revision':CONFIG.release,'generator':'src/build.py',
       'parameters':asdict(CONFIG),'component_count':len(parts),
       'components':[{'name':name,'kind':kind} for name,shape,color,kind in parts],
-      'new_printable':['V010_first_arm','V010_second_arm','V010_scalloped_thumbwheel','V010_relieved_camera_shell','V010_wrist_adapter','V010_mount_plate'],
-      'base':'V006 four-joint articulated wrist; historical versioned scripts not imported'
+      'new_printable':[name for name,_ in printable_parts() if name.startswith(('V010_','V011_'))],
+      'base':'V010 articulation and cable path; V011 extended M3 captive-nut mount and smaller base wheel'
     }
-    (root/'docs'/'manifest_v010.json').write_text(json.dumps(manifest,indent=2)+'\n')
+    (root/'docs'/'manifest_v011.json').write_text(json.dumps(manifest,indent=2)+'\n')
     return parts
