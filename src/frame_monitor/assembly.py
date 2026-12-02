@@ -1,7 +1,7 @@
-"""V011 active four-joint assembly with serviceable M3 rail clamping."""
+"""V012 active four-joint assembly with serviceable M3 rail clamping."""
 from . import parts as b4
 from . import wrist as legacy
-from . import mount_v011 as mount
+from . import mount_v012 as mount
 from .geometry import first_arm, second_arm
 from .cable import cable_reference
 
@@ -62,7 +62,7 @@ def components(base=30, elbow=-30, pitch=12, wrist=0, with_cable=True):
         for suffix,z in (('negative',-mount.M.screw_pitch_mm/2),
                          ('positive',mount.M.screw_pitch_mm/2)):
             result.extend((
-              (f'V011_M3_slide_anchor_{suffix}',_rail_installed(mount.anchor_installed(z)),
+              (f'V012_M3_hex_anchor_{suffix}',_rail_installed(mount.anchor_installed(z)),
                  (.91,.60,.16),'printed'),
               (f'M3_captive_nut_{suffix}',_rail_installed(mount.nut_installed(z)),
                  (.75,.76,.78),'hardware'),
