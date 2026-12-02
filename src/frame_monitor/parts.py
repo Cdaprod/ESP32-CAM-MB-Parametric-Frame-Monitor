@@ -26,10 +26,11 @@ ROOT=Path(__file__).resolve().parents[2]
 class V004Spec:
     face_key_recess:float=0.65
     radial_slide_clearance:float=0.18
-    # Span both M5 clamp stations while remaining shorter than the 51 mm plate.
-    key_length:float=45.0
-    key_hole_clearance_mm:float=5.5
-    key_end_margin_min_mm:float=5.0
+    key_length:float=11.0  # archival V004 key; not in V010 assembly
+    integrated_key_span_mm:float=49.0
+    integrated_key_projection_mm:float=1.0
+    integrated_key_overlap_mm:float=0.2
+    integrated_key_nut_guard_mm:float=2.0
     nut_length:float=9.0
     mount_hole_pitch:float=30.0
     arm_segment_length:float=35.0
@@ -77,6 +78,20 @@ def reinforced_base_plate():
         rib=(cq.Workplane('YZ').polyline([(-22,-5),(-6,-12),
              (-5,-12),(-5,-5)]).close().extrude(3).val().translate((x,0,0)))
         v=v.fuse(rib)
+    # V010 integral key: three mouth-entry ribs, separated from both M5
+    # sliding-nut envelopes. The 11 mm unfastened V004 key is superseded.
+    half=P.integrated_key_span_mm/2
+    keepout=P.nut_length/2+P.integrated_key_nut_guard_mm
+    z0,z1=-P.mount_hole_pitch/2,P.mount_hole_pitch/2
+    intervals=((-half,z0-keepout),(z0+keepout,z1-keepout),
+               (z1+keepout,half))
+    if half>S.mount_height/2-0.5 or P.integrated_key_projection_mm>=S.slot_lip_depth:
+        raise ValueError('Locating ribs exceed face/slot mouth')
+    width=S.slot_mouth-2*S.slide_fit
+    for a,b in intervals:
+        if b-a<3: raise ValueError('Insufficient free slot length around M5 nuts')
+        v=v.fuse(block(-width/2,-P.integrated_key_overlap_mm,a,width,
+                       P.integrated_key_projection_mm+P.integrated_key_overlap_mm,b-a))
     # Local finger-wheel relief on the OUTER plate face only; retain the
     # rail-bearing face and the residual M5 counterbore clamp thickness.
     v=v.cut(cyl_z(12,10,0,-17,14.5))
@@ -84,28 +99,8 @@ def reinforced_base_plate():
 
 
 def alignment_key():
-    """V010 rail key: through-holes register with BOTH M5 bracket clamps.
-
-    Printed key only locates the mount. Metal M5 T-nuts and screws take the
-    load; do not thread screws into the plastic key. The key remains below
-    the rail bearing face by the existing face_key_recess.
-    """
-    if P.key_length < P.mount_hole_pitch + 2*P.key_end_margin_min_mm:
-        raise ValueError('T-slot key is too short for both M5 stations and end margins')
-    if not 5.0 <= P.key_hole_clearance_mm < S.slot_mouth:
-        raise ValueError('M5 clearance hole must fit the T-slot key stem')
-    key=v5_key(S,P.key_length).rotate((0,0,0),(0,0,1),180).translate((20,10,0))
-    # Remove the protruding face stem without shortening the key itself.
-    # Extending the cutter past BOTH key ends prevents end-only recesses.
-    key=key.cut(block(20-P.face_key_recess,-5,-P.key_length/2-1,
-                      3,30,P.key_length+2))
-    for z in (-P.mount_hole_pitch/2,P.mount_hole_pitch/2):
-        bore=cyl(P.key_hole_clearance_mm/2,12,(11,10,z),(1,0,0))
-        key=key.cut(bore)
-    key=key.clean()
-    if not key.isValid() or len(key.Solids())!=1:
-        raise ValueError('Invalid or disconnected fastened T-slot key')
-    return key
+    # No screws in alignment key; it can never bottom against the plate at X=20
+    return v5_key(S,P.key_length).rotate((0,0,0),(0,0,1),180).translate((20,10,0)).cut(block(20-P.face_key_recess,-5,-10,3,30,20)).clean()
 
 def steel_tnut(z):
     # Nominal metal nut mimics recovered V5 slot-compatible undercut section.

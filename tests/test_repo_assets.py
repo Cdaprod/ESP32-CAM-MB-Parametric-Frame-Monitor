@@ -28,7 +28,7 @@ assert summary["sampled_poses"] == len(report["poses"]) == 18
 assert summary["integrated_alternating_open_clips"] == 4
 assert summary["long_outriggers"] == 0
 assert summary["watertight_new_stls"] == len(release["new_stls"]) == 6
-assert manifest["component_count"] == len(manifest["components"]) == 30
+assert manifest["component_count"] == len(manifest["components"]) == 29
 assert abs(summary["min_cable_to_knob_mm"] - 3.650) < 0.001
 assert abs(summary["min_cable_to_rail_mm"] - 4.147) < 0.001
 

@@ -2,7 +2,7 @@
 
 ## Structural load-path and clip-access revision
 
-Current active CadQuery geometry, STEP/STL exports and Orca project. Historical V004/V006 files are preserved.
+Current active CadQuery geometry and STEP/STL source; historical Orca plate archived due to its unsecured T-slot key. Historical V004/V006 files are preserved.
 
 Starting at the camera and proceeding toward the rail:
 
@@ -23,12 +23,12 @@ The Orca project uses explicit side orientations for the enclosure and pitch/wri
 
 ## Current CAD acceptance
 
-- Eight unique printed designs: valid single BREP solids, watertight positive-volume STL meshes, CAD/mesh volume agreement within 0.5%.
+- Seven unique printed designs: valid single BREP solids, watertight positive-volume STL meshes, CAD/mesh volume agreement within 0.5%.
 - Seven solid-volume root witnesses pass; board cavity, USB aperture and six pivot-bore probes are clear.
 - Eighteen sampled poses: printed bodies do not interpenetrate; the cable has 0.30 mm minimum modeled arm-channel clearance, 3.650 mm minimum wheel clearance and 4.147 mm rail clearance.
 - The pitch upright uses a single conservative convex clearance silhouette over 15 camera-box poses, rather than notched cuts for each pose. The lower boss and broad front heel carry the load around that clearance.
 - All four pivot centers are preserved. The first two arm pivot spacings remain 35 mm. Metal clamp faces and T-slot datums are retained.
-- The saved native 3MF contains 11 separate, grounded objects, with 12 mm minimum projected-hull spacing and checked orientation heights. Six current V010 designs and two inherited designs make up the eight unique printed parts.
+- The historical 11-object 3MF is archived; regenerate a 10-object project containing seven unique printable designs from the updated sources. The modified mounting plate requires fresh slicing/placement evidence.
 
 The cable route is a reference, not a flexible-body simulation; minimum drawn radius remains about 2 mm in some transitions. Clip spacing improves insertion access but does not establish cable-jacket strain, insertion force, retention or fatigue life. The 18 poses and conservative local keepout are not an exhaustive continuous four-axis proof. No structural FEA or physical load rating is claimed.
 
@@ -40,3 +40,7 @@ OrcaSlicer 2.5.0-rc successfully sliced the complete updated 11-piece plate with
 Verified project SHA-256: `19fb47ab22bd86dc924b51bfbb1c50c592a30434bf69292e7bfe04e610478364`.
 
 Project verification also compares each saved object mesh volume with its current STL and checks the eight-design BOM multiplicities, so CI rejects a project that silently retains older meshes or drops/duplicates a part.
+
+## December 2026 — integrated 49 mm keyed extrusion footprint
+
+The short 11 mm V004 alignment key has no fastening to the bracket, so it is removed from the V010 assembly. Rather than occupying the same undercut as the two metal M5 T-nuts, the current mounting plate carries three shallow mouth-entry locating ribs: 3 mm + 17 mm + 3 mm with axial gaps at the steel nut stations. Their overall longitudinal footprint is 49 mm. All ribs are fused into the bracket, project 1 mm into the nominal slot mouth and use 0.2 mm root overlap. The existing M5 clearance holes, counterbores, and metal sliding T-nuts remain the load path. The old key must not be installed. The archived Orca plate must be rebuilt from current STL sources before printing; nominal CAD checks do not certify physical fit or strength.

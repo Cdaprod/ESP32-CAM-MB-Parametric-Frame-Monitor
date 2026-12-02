@@ -11,40 +11,39 @@ from .geometry import first_arm, second_arm, structural_checks
 from . import parts as cad_parts,wrist
 from .export import printable_parts
 
-def validate_mount_key():
-    """Protect key length, through-bores and coaxial M5 clamp interface."""
+def validate_integral_mount_key():
+    """Verify keyed mouth ribs, M5 bore access and steel nut keepouts."""
     spec=cad_parts.P
-    key=cad_parts.alignment_key()
-    assert key.isValid() and len(key.Solids())==1
-    assert key.BoundingBox().zlen >= spec.mount_hole_pitch+2*spec.key_end_margin_min_mm
-    assert abs(key.BoundingBox().zlen-spec.key_length)<.05
-    assert key.BoundingBox().xmax <= 20-spec.face_key_recess+1e-4
-    for z in (-spec.mount_hole_pitch/2,spec.mount_hole_pitch/2):
-        # Key is global X-normal, centered at Y=10 at both fastener stations.
-        bore=cq.Solid.makeCylinder(spec.key_hole_clearance_mm/2,12,
-                  cq.Vector(11,10,z),cq.Vector(1,0,0))
-        assert key.intersect(bore).Volume()<.01,('M5 clearance obstructed',z)
-        # Metal nut hole is similarly clear and on the same axis.
+    plate=cad_parts.reinforced_base_plate()
+    half=spec.integrated_key_span_mm/2
+    guard=spec.nut_length/2+spec.integrated_key_nut_guard_mm
+    za,zb=-spec.mount_hole_pitch/2,spec.mount_hole_pitch/2
+    spans=((-half,za-guard),(za+guard,zb-guard),(zb+guard,half))
+    width=cad_parts.S.slot_mouth-2*cad_parts.S.slide_fit
+    for a,b in spans:
+        witness=cad_parts.block(-width/2,0,a,width,spec.integrated_key_projection_mm,b-a)
+        assert plate.intersect(witness).Volume()>=witness.Volume()-.01,('rib missing',a,b)
+    installed=cad_parts.b.install(plate)
+    for z in (za,zb):
+        hole=cad_parts.cyl_y(cad_parts.S.mount_hole_d/2,10,0,-7,z)
+        assert plate.intersect(hole).Volume()<.01,('M5 bore blocked',z)
         nut=cad_parts.steel_tnut(z)
-        assert nut.intersect(bore).Volume()<.01,('T-nut hole obstructed',z)
-    return {'key_length_mm':spec.key_length,
-            'm5_hole_pitch_mm':spec.mount_hole_pitch,
-            'm5_clearance_diameter_mm':spec.key_hole_clearance_mm,
-            'key_recess_mm':spec.face_key_recess,
-            'fastening':'2x metal M5 T-nuts, printed key is a clearance interface',
-            'physical_qualification':'UNVERIFIED'}
+        assert installed.intersect(nut).Volume()<.01,('T-nut collision',z)
+    return {'style':'integral mouth ribs; V004 loose key excluded',
+            'keyed_footprint_mm':spec.integrated_key_span_mm,
+            'intervals_mm':spans,'metal_m5_clamps':2,'physical_fit':'UNVERIFIED'}
 
 
 
 def validate(root:Path):
     root=Path(root)
     (root/'stl').mkdir(exist_ok=True,parents=True)
-    mount_key=validate_mount_key()
+    key_contract=validate_integral_mount_key()
     meshes=[]
     for name,shape in printable_parts():
         assert shape.isValid() and len(shape.Solids())==1,(name,'invalid solid')
         path=root/'stl'/f'{name}.stl'
-        if name.startswith('V010_') or name=='V004_recessed_alignment_key':
+        if name.startswith('V010_'):
             cq.exporters.export(shape,str(path),tolerance=.08,angularTolerance=.12)
         mesh=trimesh.load(path,force='mesh')
         assert mesh.is_watertight and mesh.is_volume and mesh.body_count==1,(name,'non-manifold')
@@ -61,7 +60,7 @@ def validate(root:Path):
     for angles in CONFIG.sampled_poses:
         parts=components(*angles)
         shapes={name:solid for name,solid,*_ in parts}
-        assert len(shapes)==len(parts)==30,(angles,'component count')
+        assert len(shapes)==len(parts)==29,(angles,'component count')
         assert all(shape.isValid() for shape in shapes.values()),(angles,'invalid BREP')
         cable=shapes['V006_USB_outboard_cable_reference']
         sections=cable.Solids()
@@ -114,8 +113,7 @@ def validate(root:Path):
     }
     report={
       'summary':summary,'printable_meshes':meshes,'poses':poses,
-      'structural_sections':structure,
-      'mount_key':mount_key,
+      'structural_sections':structure,'integral_mount_key':key_contract,
       'clip_openings_in_order':['-X','+Z','-X','+Z'],
       'nominal_cable_diameter_mm':CONFIG.cable_diameter_mm,
       'nominal_clip_throat_mm':CONFIG.clip_throat_mm,

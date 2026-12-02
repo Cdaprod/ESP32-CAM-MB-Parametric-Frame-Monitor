@@ -16,8 +16,7 @@ def printable_parts():
             ('V010_relieved_camera_shell',wrist.shell()),
             ('V010_wrist_adapter',wrist.adapter()),
             ('V004_removable_camera_bezel',cad_parts.camera_bezel()),
-            ('V010_mount_plate',cad_parts.reinforced_base_plate()),
-            ('V004_recessed_alignment_key',cad_parts.alignment_key())]
+            ('V010_mount_plate',cad_parts.reinforced_base_plate())]
 
 
 def build(root:Path):
@@ -25,7 +24,7 @@ def build(root:Path):
     for folder in ('step','stl','docs','previews'):
         (root/folder).mkdir(exist_ok=True,parents=True)
     for name,shape in printable_parts():
-        if not (name.startswith("V010_") or name=='V004_recessed_alignment_key'): continue
+        if not name.startswith("V010_"): continue
         assert shape.isValid() and len(shape.Solids())==1,name
         cq.exporters.export(shape,str(root/'step'/f'{name}.step'))
         cq.exporters.export(shape,str(root/'stl'/f'{name}.stl'),tolerance=.08,angularTolerance=.12)
