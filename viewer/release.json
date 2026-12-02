@@ -102,7 +102,7 @@
     "previews/v011_tool_access_assembled.png": "3d275bd92d84456bd6ddc1548bff7682e4fb23ce2cd6258fc6becd15fac02da9"
   },
   "assembly_step": "step/COMPLETE_4040_ESP32_CAM_MB_ASSEMBLY_V011.step",
-  "assembly_step_sha256": "1fb3f1b4623214aa14bf74221e1d7cbc091d427895f289aa3a80ee1825c36297",
+  "assembly_step_sha256": "ff126e64cdb5ea086b349f836d4426156b428160214f3fb729c87a6590110886",
   "html_sha256": "ccdf70187592488ebced7585fc7d5dbcd27aaa5c767bd17f89a34701926470ee",
   "glb_sha256": "6d4c064f9b807271a64d7dea51450219b8eaddd56de03a353d09b655f74aa05c",
   "status": "CAD reference only; physical load and fit unverified"

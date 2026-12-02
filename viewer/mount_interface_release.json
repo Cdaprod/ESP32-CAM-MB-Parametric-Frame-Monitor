@@ -1,6 +1,6 @@
 {
   "html": "viewer/mount_interface.html",
-  "html_sha256": "86e699015e92e1114a882e284d2740b933ba3334b93152a06f9fbffe6b57d7b3",
+  "html_sha256": "91ba24d78cb45e3f9fabf232db3615c3ffc351c3664085b320feeeb72dea9288",
   "fully_offline": true,
   "variants": {
     "2020_single_2xM5": {
