@@ -18,10 +18,10 @@ PARTS = [
     ('V010_scalloped_thumbwheel', 3), ('V010_relieved_camera_shell', 1),
     ('V010_wrist_adapter', 1), ('V004_removable_camera_bezel', 1),
     ('V011_extended_mount_plate', 1),
-    ('V011_M3_captive_slide_anchor', 2),
+    ('V012_M3_captive_hex_anchor', 2),
     ('V011_M4_base_nut_thumbwheel', 1),
 ]
-OUTPUT = ROOT / 'orca' / 'V011_printed_parts.3mf'
+OUTPUT = ROOT / 'orca' / 'V012_printed_parts.3mf'
 
 
 def installed_profiles():
@@ -135,7 +135,7 @@ def build():
             'V010_second_arm':(0,90,0),
             'V010_wrist_adapter':(0,90,0),
             'V011_extended_mount_plate':(-90,0,0),
-            'V011_M3_captive_slide_anchor':(90,0,0),
+            'V012_M3_captive_hex_anchor':(90,0,0),
             'V004_removable_camera_bezel':(90,0,0),
         }
         for name,_ in PARTS:
