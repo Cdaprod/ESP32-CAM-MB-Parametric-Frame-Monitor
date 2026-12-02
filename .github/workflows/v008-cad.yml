@@ -1,18 +1,7 @@
 name: V009 structural-arm parametric CAD build and release artifacts
+# Historical V009 gate; never build current V010 source with obsolete V009
+# component-count expectations. V010 has its own required PR workflow.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'src/build.py'
-      - 'src/frame_monitor/**'
-      - 'tests/test_v009_outputs.py'
-      - '.github/workflows/v009-cad.yml'
-  pull_request:
-    paths:
-      - 'src/build.py'
-      - 'src/frame_monitor/**'
-      - 'tests/test_v009_outputs.py'
-      - '.github/workflows/v009-cad.yml'
   workflow_dispatch:
 permissions:
   contents: write

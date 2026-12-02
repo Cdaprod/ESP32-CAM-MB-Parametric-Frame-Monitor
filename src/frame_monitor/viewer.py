@@ -24,7 +24,7 @@ def build_viewer(root):
     version = CONFIG.release
     assert release["release"] == version
     parts = components()
-    assert len(parts) == 30, "Expected the complete assembly"
+    assert len(parts) == 29, "Expected the 29-component key-integrated assembly"
 
     scene = trimesh.Scene(base_frame=f"ESP32_CAM_MB_{version}")
     traces, groups_seen = [], set()
