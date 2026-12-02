@@ -25,7 +25,7 @@ def build(root:Path):
     for folder in ('step','stl','docs','previews'):
         (root/folder).mkdir(exist_ok=True,parents=True)
     for name,shape in printable_parts():
-        if not name.startswith("V010_"): continue
+        if not (name.startswith("V010_") or name=='V004_recessed_alignment_key'): continue
         assert shape.isValid() and len(shape.Solids())==1,name
         cq.exporters.export(shape,str(root/'step'/f'{name}.step'))
         cq.exporters.export(shape,str(root/'stl'/f'{name}.stl'),tolerance=.08,angularTolerance=.12)

@@ -102,7 +102,7 @@ The 3.0 mm throat is narrower than the nominal 3.2 mm cable. Whether the printed
 | Scalloped hand knob (print four) | [STEP](step/V010_scalloped_thumbwheel.step) | [STL](stl/V010_scalloped_thumbwheel.stl) |
 | Relieved camera shell | [STEP](step/V010_relieved_camera_shell.step) | [STL](stl/V010_relieved_camera_shell.stl) |
 
-Use the existing **V004** alignment key and bezel, with the updated **V010 wrist adapter and mount plate**; historical exports are preserved. Use **V010's** camera shell, both arms and knob for new V010 assembly prints.
+Use the **regenerated** `V004_recessed_alignment_key` (45 mm length, two Ø5.5 mm through-bores on 30 mm pitch) and existing V004 bezel, with the updated **V010 wrist adapter and mount plate**. Historical versions of the key without fastening holes are superseded for the current assembly. The printed key is a locator; two **metal M5 T-nuts** remain responsible for clamping. [Key STEP](step/V004_recessed_alignment_key.step) · [Key STL](stl/V004_recessed_alignment_key.stl). Do not reuse previously printed 11 mm hole-less keys. Use **V010's** camera shell, both arms and knob for new V010 assembly prints.
 
 ## OrcaSlicer project
 

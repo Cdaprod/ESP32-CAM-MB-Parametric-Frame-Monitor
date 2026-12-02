@@ -11,15 +11,40 @@ from .geometry import first_arm, second_arm, structural_checks
 from . import parts as cad_parts,wrist
 from .export import printable_parts
 
+def validate_mount_key():
+    """Protect key length, through-bores and coaxial M5 clamp interface."""
+    spec=cad_parts.P
+    key=cad_parts.alignment_key()
+    assert key.isValid() and len(key.Solids())==1
+    assert key.BoundingBox().zlen >= spec.mount_hole_pitch+2*spec.key_end_margin_min_mm
+    assert abs(key.BoundingBox().zlen-spec.key_length)<.05
+    assert key.BoundingBox().xmax <= 20-spec.face_key_recess+1e-4
+    for z in (-spec.mount_hole_pitch/2,spec.mount_hole_pitch/2):
+        # Key is global X-normal, centered at Y=10 at both fastener stations.
+        bore=cq.Solid.makeCylinder(spec.key_hole_clearance_mm/2,12,
+                  cq.Vector(11,10,z),cq.Vector(1,0,0))
+        assert key.intersect(bore).Volume()<.01,('M5 clearance obstructed',z)
+        # Metal nut hole is similarly clear and on the same axis.
+        nut=cad_parts.steel_tnut(z)
+        assert nut.intersect(bore).Volume()<.01,('T-nut hole obstructed',z)
+    return {'key_length_mm':spec.key_length,
+            'm5_hole_pitch_mm':spec.mount_hole_pitch,
+            'm5_clearance_diameter_mm':spec.key_hole_clearance_mm,
+            'key_recess_mm':spec.face_key_recess,
+            'fastening':'2x metal M5 T-nuts, printed key is a clearance interface',
+            'physical_qualification':'UNVERIFIED'}
+
+
 
 def validate(root:Path):
     root=Path(root)
     (root/'stl').mkdir(exist_ok=True,parents=True)
+    mount_key=validate_mount_key()
     meshes=[]
     for name,shape in printable_parts():
         assert shape.isValid() and len(shape.Solids())==1,(name,'invalid solid')
         path=root/'stl'/f'{name}.stl'
-        if name.startswith('V010_'):
+        if name.startswith('V010_') or name=='V004_recessed_alignment_key':
             cq.exporters.export(shape,str(path),tolerance=.08,angularTolerance=.12)
         mesh=trimesh.load(path,force='mesh')
         assert mesh.is_watertight and mesh.is_volume and mesh.body_count==1,(name,'non-manifold')
@@ -90,6 +115,7 @@ def validate(root:Path):
     report={
       'summary':summary,'printable_meshes':meshes,'poses':poses,
       'structural_sections':structure,
+      'mount_key':mount_key,
       'clip_openings_in_order':['-X','+Z','-X','+Z'],
       'nominal_cable_diameter_mm':CONFIG.cable_diameter_mm,
       'nominal_clip_throat_mm':CONFIG.clip_throat_mm,
