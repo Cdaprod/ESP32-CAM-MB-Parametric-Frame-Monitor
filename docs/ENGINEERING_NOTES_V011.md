@@ -1,6 +1,6 @@
 # V011 — M3 captive-nut T-slot anchoring and serviceability
 
-**Status:** CAD prototype. Nominal recovered 4040 cavity is not a certified extrusion drawing. Verify actual profile, insertion, FDM process direction, nut fit, M3 bolt engagement, clamping torque, and full printer clearance before use.
+**Status:** CAD prototype. Actual extrusion fit, steel-nut retention, M3 bolt preload and FDM anchor strength are **unverified**. Nominal recovered 4040 cavity is not a certified extrusion drawing. Verify actual profile, insertion, FDM process direction, nut fit, M3 bolt engagement, clamping torque, and full printer clearance before use.
 
 ## Reason for revision
 
