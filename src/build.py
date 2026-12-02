@@ -27,7 +27,7 @@ def main():
         build_viewer(ROOT)
     if task == 'viewer':build_viewer(ROOT)
     if task in ('mounts','all'):build_suite(ROOT)
-    print('V010 task complete:',task)
+    print('V011 task complete:',task)
 
 
 if __name__=='__main__':
