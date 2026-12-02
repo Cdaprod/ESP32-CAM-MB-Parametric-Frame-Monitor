@@ -24,6 +24,8 @@ def validate_integral_mount_key():
         witness=cad_parts.block(-width/2,0,a,width,spec.integrated_key_projection_mm,b-a)
         assert plate.intersect(witness).Volume()>=witness.Volume()-.01,('rib missing',a,b)
     installed=cad_parts.b.install(plate)
+    rail=cad_parts.b.profile_rail(180)
+    assert installed.intersect(rail).Volume()<.01, 'Integral ribs intersect 4040 slot lips'
     for z in (za,zb):
         hole=cad_parts.cyl_y(cad_parts.S.mount_hole_d/2,10,0,-7,z)
         assert plate.intersect(hole).Volume()<.01,('M5 bore blocked',z)

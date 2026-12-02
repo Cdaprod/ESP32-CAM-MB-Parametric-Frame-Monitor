@@ -10,7 +10,7 @@ Built by [Cdaprod](https://github.com/Cdaprod) with **Python + CadQuery**, real 
 
 ## Parametric 2020 / 4040 extrusion mounting brackets
 
-**New feature — CAD engineering candidate, not an integrated V010 replacement.** The same one-piece gusseted bracket generator scales from one centered 2020 slot to two parallel 4040 slots at 20 mm pitch. M5 metal T-nuts provide clamp force; integral indexing tongues sit **between** screw stations, eliminating interference with the separate historical V5 key. An M4 camera-arm pivot retains the `Y = -17 mm` datum.
+**Parallel 2020/4040 bracket family — separate CAD engineering candidate.** The same one-piece gusseted bracket generator scales from one centered 2020 slot to two parallel 4040 slots at 20 mm pitch. M5 metal T-nuts provide clamp force; integral indexing tongues sit **between** screw stations, eliminating interference with the separate historical V5 key. An M4 camera-arm pivot retains the `Y = -17 mm` datum.
 
 [**Open the offline interactive mounting-interface model selector**](viewer/mount_interface.html) · [Dimensional constraints, construction and installation](docs/MOUNTING_INTERFACE.md) · [Parametric CadQuery source](src/frame_monitor/mount_interface.py) · [Physical fit register](docs/MOUNTING_FIT_REGISTER.csv).
 
@@ -28,7 +28,7 @@ Built by [Cdaprod](https://github.com/Cdaprod) with **Python + CadQuery**, real 
 
 ![Actual CAD rear face showing integral locating tongues](previews/mount_4040_tongue_detail.png)
 
-Print-ready bracket exports are *not claimed*: physical slot fit, fastener preload, build orientation, bending strength and full printer motion still require validation. Actual STEP/STL variants are published in `step/MOUNT_*.step` and `stl/MOUNT_*.stl`. The `V010` assembly is preserved as-is until physical integration can be proved.
+Print-ready bracket exports are *not claimed*: physical slot fit, fastener preload, build orientation, bending strength and full printer motion still require validation. Actual STEP/STL variants are published in `step/MOUNT_*.step` and `stl/MOUNT_*.stl`. The separate 2020/4040 bracket family remains independent. The current V010 mount has its own integral mouth-entry locating ribs and must be built from updated V010 source; physical fit remains unverified.
 
 ## Explore the latest assembly in 3D
 
@@ -106,7 +106,7 @@ The **V010 mount plate now includes integral 4040 T-slot locating ribs** over a 
 
 ## OrcaSlicer project
 
-The old [11-object Orca plate is archived](orca/ARCHIVED_V010_legacy_unfastened_key.3mf) because it contains the insecure loose V004 key. **Do not print it as the current revision.** Regenerate the corrected 10-object / seven-design Orca plate on your Mac after building the new CAD exports: `python src/build_orca_project.py`. Metal hardware, rail, board and cable references are excluded. Explicit part orientations place the enclosure and pitch/wrist load paths in the print plane; Orca grounds and arranges them on one Neptune 2 plate. The saved placement was checked for bed margins, grounding and nonoverlapping projected hulls with checked spacing.
+The old [11-object Orca plate is archived](orca/ARCHIVED_V010_legacy_unfastened_key.3mf) because it contains the insecure loose V004 key. **Do not print it as the current revision.** Regenerate the corrected 10-object / seven-design Orca plate on your Mac after building the new CAD exports: `python src/build_orca_project.py`. Metal hardware, rail, board and cable references are excluded. Explicit part orientations place the enclosure and pitch/wrist load paths in the print plane; Orca grounds and arranges them on one Neptune 2 plate. The archived placement was checked for its historical geometry only. Regenerate and reverify the current 10-object plate before printing.
 
 Embedded settings: Neptune 2 0.4 mm nozzle, Panchroma PLA Matte, 0.20 mm layers, five walls, 40% infill, automatic normal supports, no brim. These are editable starting settings, not physical print qualification. The selected orientations do not establish tested layer strength or support removability; inspect supports and mating surfaces before printing.
 
