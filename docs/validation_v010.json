@@ -3,12 +3,12 @@
     "revision": "V010",
     "status": "PASS CAD-only",
     "sampled_poses": 18,
-    "component_entries": 30,
+    "component_entries": 29,
     "arm_guides_aligned": 2,
     "integrated_alternating_open_clips": 4,
     "long_outriggers": 0,
     "watertight_new_stls": 6,
-    "watertight_print_designs": 8,
+    "watertight_print_designs": 7,
     "min_cable_to_knob_mm": 3.65,
     "min_cable_to_rail_mm": 4.147,
     "physical_qualification": "UNVERIFIED",
@@ -56,13 +56,7 @@
       "name": "V010_mount_plate",
       "watertight": true,
       "single_body": true,
-      "mesh_volume_mm3": 8716.147
-    },
-    {
-      "name": "V004_recessed_alignment_key",
-      "watertight": true,
-      "single_body": true,
-      "mesh_volume_mm3": 524.176
+      "mesh_volume_mm3": 8850.467
     }
   ],
   "poses": [
@@ -695,6 +689,26 @@
     "board_and_usb_clear": true,
     "pivot_bores_clear": true,
     "physical_load_rating": "UNTESTED"
+  },
+  "integral_mount_key": {
+    "style": "integral mouth ribs; V004 loose key excluded",
+    "keyed_footprint_mm": 49.0,
+    "intervals_mm": [
+      [
+        -24.5,
+        -21.5
+      ],
+      [
+        -8.5,
+        8.5
+      ],
+      [
+        21.5,
+        24.5
+      ]
+    ],
+    "metal_m5_clamps": 2,
+    "physical_fit": "UNVERIFIED"
   },
   "clip_openings_in_order": [
     "-X",

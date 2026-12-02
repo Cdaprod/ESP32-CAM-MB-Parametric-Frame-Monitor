@@ -148,15 +148,11 @@
       ]
     ]
   },
-  "component_count": 30,
+  "component_count": 29,
   "components": [
     {
       "name": "4040_horizontal_reference",
       "kind": "reference"
-    },
-    {
-      "name": "V004_recessed_alignment_key",
-      "kind": "printed"
     },
     {
       "name": "M5_metal_tnut_left",
