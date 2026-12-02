@@ -89,7 +89,7 @@ def render(root:Path):
 
     # Dedicated true-CAD previews for the new serviceable mount.
     anchor=mount_v012.anchor()
-    nut=mount_v012.nut_local().translate((1.8,0,0))
+    nut=mount_v012.nut_local().translate((mount_v012.NUT_FRONT_U_MM,0,0))
     renderer.camera_scene([
        ('V012_M3_printed_anchor',anchor,(.94,.60,.19),'printed'),
        ('M3_steel_hex_nut',nut,(.62,.67,.73),'hardware')],
