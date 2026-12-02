@@ -1,7 +1,7 @@
 name: V011 complete parametric CAD assembly, clearance and release
 on:
   push:
-    branches: [main, design/v011-m3-captive-t-slot-serviceable-mount]
+    branches: [main]
     paths:
       - 'src/build.py'
       - 'src/frame_monitor/**'
@@ -58,18 +58,6 @@ jobs:
         run: python -c "from pathlib import Path; assert Path('orca/ARCHIVED_V010_legacy_unfastened_key.3mf').exists(); assert not Path('orca/V011_printed_parts.3mf').exists()"
       - name: Verify real PNGs, CAD exports, BOM and current-release metadata
         run: python tests/test_v011_outputs.py
-      - name: Commit verified CAD outputs to V011 design branch
-        if: github.event_name == 'push' && github.ref == 'refs/heads/design/v011-m3-captive-t-slot-serviceable-mount'
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add step/*V011.step step/V010_*.step step/V011_*.step stl/V010_*.stl stl/V011_*.stl previews/v011_*.png viewer/index.html viewer/COMPLETE_ASSEMBLY.glb viewer/release.json docs/manifest_v011.json docs/validation_v011.json step/MOUNT_*.step stl/MOUNT_*.stl previews/mount_*.png viewer/mount_interface.html viewer/mount_interface_release.json docs/mount_interface_manifest.json
-          if git diff --cached --quiet; then
-            echo 'All generated models already match the committed sources.'
-          else
-            git commit -m 'build(cad): publish verified V011 assembly and real previews [skip ci]'
-            git push origin HEAD:design/v011-m3-captive-t-slot-serviceable-mount
-          fi
       - name: Commit regenerated finished CAD exports and PNGs to main
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
