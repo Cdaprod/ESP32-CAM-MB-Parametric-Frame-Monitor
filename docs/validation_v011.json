@@ -1,0 +1,731 @@
+{
+  "summary": {
+    "revision": "V011",
+    "status": "PASS CAD-only",
+    "sampled_poses": 18,
+    "component_entries": 34,
+    "arm_guides_aligned": 2,
+    "integrated_alternating_open_clips": 4,
+    "long_outriggers": 0,
+    "watertight_new_stls": 8,
+    "watertight_print_designs": 9,
+    "min_cable_to_knob_mm": 3.65,
+    "min_cable_to_rail_mm": 4.147,
+    "physical_qualification": "UNVERIFIED",
+    "cable_geometry": "continuous tangent arcs, reference-only",
+    "minimum_drawn_bend_radius_mm": 2.0134
+  },
+  "printable_meshes": [
+    {
+      "name": "V010_first_arm",
+      "watertight": true,
+      "single_body": true,
+      "mesh_volume_mm3": 4826.922
+    },
+    {
+      "name": "V010_second_arm",
+      "watertight": true,
+      "single_body": true,
+      "mesh_volume_mm3": 8793.387
+    },
+    {
+      "name": "V010_scalloped_thumbwheel",
+      "watertight": true,
+      "single_body": true,
+      "mesh_volume_mm3": 2247.324
+    },
+    {
+      "name": "V010_relieved_camera_shell",
+      "watertight": true,
+      "single_body": true,
+      "mesh_volume_mm3": 18864.479
+    },
+    {
+      "name": "V010_wrist_adapter",
+      "watertight": true,
+      "single_body": true,
+      "mesh_volume_mm3": 5894.912
+    },
+    {
+      "name": "V004_removable_camera_bezel",
+      "watertight": true,
+      "single_body": true,
+      "mesh_volume_mm3": 4652.345
+    },
+    {
+      "name": "V011_extended_mount_plate",
+      "watertight": true,
+      "single_body": true,
+      "mesh_volume_mm3": 12217.289
+    },
+    {
+      "name": "V011_M3_captive_slide_anchor",
+      "watertight": true,
+      "single_body": true,
+      "mesh_volume_mm3": 989.448
+    },
+    {
+      "name": "V011_M4_base_nut_thumbwheel",
+      "watertight": true,
+      "single_body": true,
+      "mesh_volume_mm3": 1477.881
+    }
+  ],
+  "poses": [
+    {
+      "printed_body_intersections_mm3": {
+        "V010_first_arm / V010_second_arm": 0.0,
+        "V010_relieved_camera_shell / V006_camera_bezel": 0.0
+      },
+      "pose_degrees": [
+        30,
+        -30,
+        12,
+        0
+      ],
+      "cable_route": {
+        "length_mm": 293.467,
+        "arc_count": 19,
+        "minimum_drawn_radius_mm": 2.1,
+        "requested_drawn_radius_mm": 6.0,
+        "physical_cable_qualification": "UNVERIFIED"
+      },
+      "thumbwheel_surface_gap_mm": {
+        "V011_M4_base_nut_thumbwheel": 4.58,
+        "M4_thumbwheel_elbow_swing": 3.65,
+        "M4_thumbwheel_camera_tilt": 4.3,
+        "M4_thumbwheel_wrist": 20.444
+      },
+      "cable_to_rail_mm": 4.147,
+      "cable_to_guide_mm": {
+        "V010_first_arm": 0.3,
+        "V010_second_arm": 0.3
+      },
+      "unintended_cable_guide_overlap_mm3": {
+        "V010_first_arm": 0,
+        "V010_second_arm": 0
+      }
+    },
+    {
+      "printed_body_intersections_mm3": {
+        "V010_first_arm / V010_second_arm": 0.0,
+        "V010_relieved_camera_shell / V006_camera_bezel": 0.0
+      },
+      "pose_degrees": [
+        20,
+        -30,
+        12,
+        -20
+      ],
+      "cable_route": {
+        "length_mm": 293.089,
+        "arc_count": 19,
+        "minimum_drawn_radius_mm": 2.1,
+        "requested_drawn_radius_mm": 6.0,
+        "physical_cable_qualification": "UNVERIFIED"
+      },
+      "thumbwheel_surface_gap_mm": {
+        "V011_M4_base_nut_thumbwheel": 4.598,
+        "M4_thumbwheel_elbow_swing": 3.65,
+        "M4_thumbwheel_camera_tilt": 4.3,
+        "M4_thumbwheel_wrist": 20.34
+      },
+      "cable_to_rail_mm": 4.147,
+      "cable_to_guide_mm": {
+        "V010_first_arm": 0.3,
+        "V010_second_arm": 0.3
+      },
+      "unintended_cable_guide_overlap_mm3": {
+        "V010_first_arm": 0,
+        "V010_second_arm": 0
+      }
+    },
+    {
+      "printed_body_intersections_mm3": {
+        "V010_first_arm / V010_second_arm": 0.0,
+        "V010_relieved_camera_shell / V006_camera_bezel": 0.0
+      },
+      "pose_degrees": [
+        20,
+        -30,
+        12,
+        20
+      ],
+      "cable_route": {
+        "length_mm": 292.424,
+        "arc_count": 19,
+        "minimum_drawn_radius_mm": 2.1,
+        "requested_drawn_radius_mm": 6.0,
+        "physical_cable_qualification": "UNVERIFIED"
+      },
+      "thumbwheel_surface_gap_mm": {
+        "V011_M4_base_nut_thumbwheel": 4.598,
+        "M4_thumbwheel_elbow_swing": 3.671,
+        "M4_thumbwheel_camera_tilt": 4.3,
+        "M4_thumbwheel_wrist": 20.368
+      },
+      "cable_to_rail_mm": 4.147,
+      "cable_to_guide_mm": {
+        "V010_first_arm": 0.3,
+        "V010_second_arm": 0.3
+      },
+      "unintended_cable_guide_overlap_mm3": {
+        "V010_first_arm": 0,
+        "V010_second_arm": 0
+      }
+    },
+    {
+      "printed_body_intersections_mm3": {
+        "V010_first_arm / V010_second_arm": 0.0,
+        "V010_relieved_camera_shell / V006_camera_bezel": 0.0
+      },
+      "pose_degrees": [
+        40,
+        -30,
+        12,
+        -20
+      ],
+      "cable_route": {
+        "length_mm": 298.802,
+        "arc_count": 19,
+        "minimum_drawn_radius_mm": 2.1,
+        "requested_drawn_radius_mm": 6.0,
+        "physical_cable_qualification": "UNVERIFIED"
+      },
+      "thumbwheel_surface_gap_mm": {
+        "V011_M4_base_nut_thumbwheel": 4.709,
+        "M4_thumbwheel_elbow_swing": 3.65,
+        "M4_thumbwheel_camera_tilt": 4.3,
+        "M4_thumbwheel_wrist": 20.34
+      },
+      "cable_to_rail_mm": 4.147,
+      "cable_to_guide_mm": {
+        "V010_first_arm": 0.3,
+        "V010_second_arm": 0.3
+      },
+      "unintended_cable_guide_overlap_mm3": {
+        "V010_first_arm": 0,
+        "V010_second_arm": 0
+      }
+    },
+    {
+      "printed_body_intersections_mm3": {
+        "V010_first_arm / V010_second_arm": 0.0,
+        "V010_relieved_camera_shell / V006_camera_bezel": 0.0
+      },
+      "pose_degrees": [
+        40,
+        -30,
+        12,
+        20
+      ],
+      "cable_route": {
+        "length_mm": 298.137,
+        "arc_count": 19,
+        "minimum_drawn_radius_mm": 2.1,
+        "requested_drawn_radius_mm": 6.0,
+        "physical_cable_qualification": "UNVERIFIED"
+      },
+      "thumbwheel_surface_gap_mm": {
+        "V011_M4_base_nut_thumbwheel": 4.709,
+        "M4_thumbwheel_elbow_swing": 3.671,
+        "M4_thumbwheel_camera_tilt": 4.3,
+        "M4_thumbwheel_wrist": 20.368
+      },
+      "cable_to_rail_mm": 4.147,
+      "cable_to_guide_mm": {
+        "V010_first_arm": 0.3,
+        "V010_second_arm": 0.3
+      },
+      "unintended_cable_guide_overlap_mm3": {
+        "V010_first_arm": 0,
+        "V010_second_arm": 0
+      }
+    },
+    {
+      "printed_body_intersections_mm3": {
+        "V010_first_arm / V010_second_arm": 0.0,
+        "V010_relieved_camera_shell / V006_camera_bezel": 0.0
+      },
+      "pose_degrees": [
+        30,
+        -40,
+        12,
+        -20
+      ],
+      "cable_route": {
+        "length_mm": 296.574,
+        "arc_count": 19,
+        "minimum_drawn_radius_mm": 2.1,
+        "requested_drawn_radius_mm": 6.0,
+        "physical_cable_qualification": "UNVERIFIED"
+      },
+      "thumbwheel_surface_gap_mm": {
+        "V011_M4_base_nut_thumbwheel": 4.58,
+        "M4_thumbwheel_elbow_swing": 3.65,
+        "M4_thumbwheel_camera_tilt": 4.3,
+        "M4_thumbwheel_wrist": 20.34
+      },
+      "cable_to_rail_mm": 4.147,
+      "cable_to_guide_mm": {
+        "V010_first_arm": 0.3,
+        "V010_second_arm": 0.3
+      },
+      "unintended_cable_guide_overlap_mm3": {
+        "V010_first_arm": 0,
+        "V010_second_arm": 0
+      }
+    },
+    {
+      "printed_body_intersections_mm3": {
+        "V010_first_arm / V010_second_arm": 0.0,
+        "V010_relieved_camera_shell / V006_camera_bezel": 0.0
+      },
+      "pose_degrees": [
+        30,
+        -40,
+        12,
+        20
+      ],
+      "cable_route": {
+        "length_mm": 295.909,
+        "arc_count": 19,
+        "minimum_drawn_radius_mm": 2.1,
+        "requested_drawn_radius_mm": 6.0,
+        "physical_cable_qualification": "UNVERIFIED"
+      },
+      "thumbwheel_surface_gap_mm": {
+        "V011_M4_base_nut_thumbwheel": 4.58,
+        "M4_thumbwheel_elbow_swing": 3.655,
+        "M4_thumbwheel_camera_tilt": 4.3,
+        "M4_thumbwheel_wrist": 20.368
+      },
+      "cable_to_rail_mm": 4.147,
+      "cable_to_guide_mm": {
+        "V010_first_arm": 0.3,
+        "V010_second_arm": 0.3
+      },
+      "unintended_cable_guide_overlap_mm3": {
+        "V010_first_arm": 0,
+        "V010_second_arm": 0
+      }
+    },
+    {
+      "printed_body_intersections_mm3": {
+        "V010_first_arm / V010_second_arm": 0.0,
+        "V010_relieved_camera_shell / V006_camera_bezel": 0.0
+      },
+      "pose_degrees": [
+        30,
+        -20,
+        12,
+        -20
+      ],
+      "cable_route": {
+        "length_mm": 296.016,
+        "arc_count": 19,
+        "minimum_drawn_radius_mm": 2.1,
+        "requested_drawn_radius_mm": 6.0,
+        "physical_cable_qualification": "UNVERIFIED"
+      },
+      "thumbwheel_surface_gap_mm": {
+        "V011_M4_base_nut_thumbwheel": 4.58,
+        "M4_thumbwheel_elbow_swing": 3.65,
+        "M4_thumbwheel_camera_tilt": 4.3,
+        "M4_thumbwheel_wrist": 20.34
+      },
+      "cable_to_rail_mm": 4.147,
+      "cable_to_guide_mm": {
+        "V010_first_arm": 0.3,
+        "V010_second_arm": 0.3
+      },
+      "unintended_cable_guide_overlap_mm3": {
+        "V010_first_arm": 0,
+        "V010_second_arm": 0
+      }
+    },
+    {
+      "printed_body_intersections_mm3": {
+        "V010_first_arm / V010_second_arm": 0.0,
+        "V010_relieved_camera_shell / V006_camera_bezel": 0.0
+      },
+      "pose_degrees": [
+        30,
+        -20,
+        12,
+        20
+      ],
+      "cable_route": {
+        "length_mm": 295.351,
+        "arc_count": 19,
+        "minimum_drawn_radius_mm": 2.1,
+        "requested_drawn_radius_mm": 6.0,
+        "physical_cable_qualification": "UNVERIFIED"
+      },
+      "thumbwheel_surface_gap_mm": {
+        "V011_M4_base_nut_thumbwheel": 4.58,
+        "M4_thumbwheel_elbow_swing": 3.661,
+        "M4_thumbwheel_camera_tilt": 4.3,
+        "M4_thumbwheel_wrist": 20.368
+      },
+      "cable_to_rail_mm": 4.147,
+      "cable_to_guide_mm": {
+        "V010_first_arm": 0.3,
+        "V010_second_arm": 0.3
+      },
+      "unintended_cable_guide_overlap_mm3": {
+        "V010_first_arm": 0,
+        "V010_second_arm": 0
+      }
+    },
+    {
+      "printed_body_intersections_mm3": {
+        "V010_first_arm / V010_second_arm": 0.0,
+        "V010_relieved_camera_shell / V006_camera_bezel": 0.0
+      },
+      "pose_degrees": [
+        30,
+        -30,
+        0,
+        -20
+      ],
+      "cable_route": {
+        "length_mm": 296.943,
+        "arc_count": 19,
+        "minimum_drawn_radius_mm": 2.1,
+        "requested_drawn_radius_mm": 6.0,
+        "physical_cable_qualification": "UNVERIFIED"
+      },
+      "thumbwheel_surface_gap_mm": {
+        "V011_M4_base_nut_thumbwheel": 4.58,
+        "M4_thumbwheel_elbow_swing": 3.65,
+        "M4_thumbwheel_camera_tilt": 4.3,
+        "M4_thumbwheel_wrist": 20.34
+      },
+      "cable_to_rail_mm": 4.147,
+      "cable_to_guide_mm": {
+        "V010_first_arm": 0.3,
+        "V010_second_arm": 0.3
+      },
+      "unintended_cable_guide_overlap_mm3": {
+        "V010_first_arm": 0,
+        "V010_second_arm": 0
+      }
+    },
+    {
+      "printed_body_intersections_mm3": {
+        "V010_first_arm / V010_second_arm": 0.0,
+        "V010_relieved_camera_shell / V006_camera_bezel": 0.0
+      },
+      "pose_degrees": [
+        30,
+        -30,
+        0,
+        20
+      ],
+      "cable_route": {
+        "length_mm": 296.278,
+        "arc_count": 19,
+        "minimum_drawn_radius_mm": 2.1,
+        "requested_drawn_radius_mm": 6.0,
+        "physical_cable_qualification": "UNVERIFIED"
+      },
+      "thumbwheel_surface_gap_mm": {
+        "V011_M4_base_nut_thumbwheel": 4.58,
+        "M4_thumbwheel_elbow_swing": 3.65,
+        "M4_thumbwheel_camera_tilt": 4.3,
+        "M4_thumbwheel_wrist": 20.368
+      },
+      "cable_to_rail_mm": 4.147,
+      "cable_to_guide_mm": {
+        "V010_first_arm": 0.3,
+        "V010_second_arm": 0.3
+      },
+      "unintended_cable_guide_overlap_mm3": {
+        "V010_first_arm": 0,
+        "V010_second_arm": 0
+      }
+    },
+    {
+      "printed_body_intersections_mm3": {
+        "V010_first_arm / V010_second_arm": 0.0,
+        "V010_relieved_camera_shell / V006_camera_bezel": 0.0
+      },
+      "pose_degrees": [
+        30,
+        -30,
+        25,
+        -20
+      ],
+      "cable_route": {
+        "length_mm": 295.644,
+        "arc_count": 19,
+        "minimum_drawn_radius_mm": 2.0134,
+        "requested_drawn_radius_mm": 6.0,
+        "physical_cable_qualification": "UNVERIFIED"
+      },
+      "thumbwheel_surface_gap_mm": {
+        "V011_M4_base_nut_thumbwheel": 4.58,
+        "M4_thumbwheel_elbow_swing": 3.65,
+        "M4_thumbwheel_camera_tilt": 4.3,
+        "M4_thumbwheel_wrist": 20.34
+      },
+      "cable_to_rail_mm": 4.147,
+      "cable_to_guide_mm": {
+        "V010_first_arm": 0.3,
+        "V010_second_arm": 0.3
+      },
+      "unintended_cable_guide_overlap_mm3": {
+        "V010_first_arm": 0,
+        "V010_second_arm": 0
+      }
+    },
+    {
+      "printed_body_intersections_mm3": {
+        "V010_first_arm / V010_second_arm": 0.0,
+        "V010_relieved_camera_shell / V006_camera_bezel": 0.0
+      },
+      "pose_degrees": [
+        30,
+        -30,
+        25,
+        20
+      ],
+      "cable_route": {
+        "length_mm": 294.98,
+        "arc_count": 19,
+        "minimum_drawn_radius_mm": 2.0134,
+        "requested_drawn_radius_mm": 6.0,
+        "physical_cable_qualification": "UNVERIFIED"
+      },
+      "thumbwheel_surface_gap_mm": {
+        "V011_M4_base_nut_thumbwheel": 4.58,
+        "M4_thumbwheel_elbow_swing": 3.671,
+        "M4_thumbwheel_camera_tilt": 4.3,
+        "M4_thumbwheel_wrist": 20.368
+      },
+      "cable_to_rail_mm": 4.147,
+      "cable_to_guide_mm": {
+        "V010_first_arm": 0.3,
+        "V010_second_arm": 0.3
+      },
+      "unintended_cable_guide_overlap_mm3": {
+        "V010_first_arm": 0,
+        "V010_second_arm": 0
+      }
+    },
+    {
+      "printed_body_intersections_mm3": {
+        "V010_first_arm / V010_second_arm": 0.0,
+        "V010_relieved_camera_shell / V006_camera_bezel": 0.0
+      },
+      "pose_degrees": [
+        20,
+        -20,
+        0,
+        -20
+      ],
+      "cable_route": {
+        "length_mm": 293.97,
+        "arc_count": 19,
+        "minimum_drawn_radius_mm": 2.1,
+        "requested_drawn_radius_mm": 6.0,
+        "physical_cable_qualification": "UNVERIFIED"
+      },
+      "thumbwheel_surface_gap_mm": {
+        "V011_M4_base_nut_thumbwheel": 4.598,
+        "M4_thumbwheel_elbow_swing": 3.65,
+        "M4_thumbwheel_camera_tilt": 4.3,
+        "M4_thumbwheel_wrist": 20.34
+      },
+      "cable_to_rail_mm": 4.147,
+      "cable_to_guide_mm": {
+        "V010_first_arm": 0.3,
+        "V010_second_arm": 0.3
+      },
+      "unintended_cable_guide_overlap_mm3": {
+        "V010_first_arm": 0,
+        "V010_second_arm": 0
+      }
+    },
+    {
+      "printed_body_intersections_mm3": {
+        "V010_first_arm / V010_second_arm": 0.0,
+        "V010_relieved_camera_shell / V006_camera_bezel": 0.0
+      },
+      "pose_degrees": [
+        40,
+        -40,
+        25,
+        20
+      ],
+      "cable_route": {
+        "length_mm": 298.278,
+        "arc_count": 19,
+        "minimum_drawn_radius_mm": 2.0134,
+        "requested_drawn_radius_mm": 6.0,
+        "physical_cable_qualification": "UNVERIFIED"
+      },
+      "thumbwheel_surface_gap_mm": {
+        "V011_M4_base_nut_thumbwheel": 4.709,
+        "M4_thumbwheel_elbow_swing": 3.655,
+        "M4_thumbwheel_camera_tilt": 4.3,
+        "M4_thumbwheel_wrist": 20.368
+      },
+      "cable_to_rail_mm": 4.147,
+      "cable_to_guide_mm": {
+        "V010_first_arm": 0.3,
+        "V010_second_arm": 0.3
+      },
+      "unintended_cable_guide_overlap_mm3": {
+        "V010_first_arm": 0,
+        "V010_second_arm": 0
+      }
+    },
+    {
+      "printed_body_intersections_mm3": {
+        "V010_first_arm / V010_second_arm": 0.0,
+        "V010_relieved_camera_shell / V006_camera_bezel": 0.0
+      },
+      "pose_degrees": [
+        20,
+        -40,
+        25,
+        -20
+      ],
+      "cable_route": {
+        "length_mm": 293.229,
+        "arc_count": 19,
+        "minimum_drawn_radius_mm": 2.0134,
+        "requested_drawn_radius_mm": 6.0,
+        "physical_cable_qualification": "UNVERIFIED"
+      },
+      "thumbwheel_surface_gap_mm": {
+        "V011_M4_base_nut_thumbwheel": 4.598,
+        "M4_thumbwheel_elbow_swing": 3.65,
+        "M4_thumbwheel_camera_tilt": 4.3,
+        "M4_thumbwheel_wrist": 20.34
+      },
+      "cable_to_rail_mm": 4.147,
+      "cable_to_guide_mm": {
+        "V010_first_arm": 0.3,
+        "V010_second_arm": 0.3
+      },
+      "unintended_cable_guide_overlap_mm3": {
+        "V010_first_arm": 0,
+        "V010_second_arm": 0
+      }
+    },
+    {
+      "printed_body_intersections_mm3": {
+        "V010_first_arm / V010_second_arm": 0.0,
+        "V010_relieved_camera_shell / V006_camera_bezel": 0.0
+      },
+      "pose_degrees": [
+        40,
+        -20,
+        0,
+        20
+      ],
+      "cable_route": {
+        "length_mm": 299.018,
+        "arc_count": 19,
+        "minimum_drawn_radius_mm": 2.1,
+        "requested_drawn_radius_mm": 6.0,
+        "physical_cable_qualification": "UNVERIFIED"
+      },
+      "thumbwheel_surface_gap_mm": {
+        "V011_M4_base_nut_thumbwheel": 4.709,
+        "M4_thumbwheel_elbow_swing": 3.65,
+        "M4_thumbwheel_camera_tilt": 4.3,
+        "M4_thumbwheel_wrist": 20.368
+      },
+      "cable_to_rail_mm": 4.147,
+      "cable_to_guide_mm": {
+        "V010_first_arm": 0.3,
+        "V010_second_arm": 0.3
+      },
+      "unintended_cable_guide_overlap_mm3": {
+        "V010_first_arm": 0,
+        "V010_second_arm": 0
+      }
+    },
+    {
+      "printed_body_intersections_mm3": {
+        "V010_first_arm / V010_second_arm": 0.0,
+        "V010_relieved_camera_shell / V006_camera_bezel": 0.0
+      },
+      "pose_degrees": [
+        30,
+        -20,
+        25,
+        0
+      ],
+      "cable_route": {
+        "length_mm": 293.049,
+        "arc_count": 19,
+        "minimum_drawn_radius_mm": 2.0134,
+        "requested_drawn_radius_mm": 6.0,
+        "physical_cable_qualification": "UNVERIFIED"
+      },
+      "thumbwheel_surface_gap_mm": {
+        "V011_M4_base_nut_thumbwheel": 4.58,
+        "M4_thumbwheel_elbow_swing": 3.65,
+        "M4_thumbwheel_camera_tilt": 4.3,
+        "M4_thumbwheel_wrist": 20.444
+      },
+      "cable_to_rail_mm": 4.147,
+      "cable_to_guide_mm": {
+        "V010_first_arm": 0.3,
+        "V010_second_arm": 0.3
+      },
+      "unintended_cable_guide_overlap_mm3": {
+        "V010_first_arm": 0,
+        "V010_second_arm": 0
+      }
+    }
+  ],
+  "structural_sections": {
+    "section_witnesses": 7,
+    "enclosure_leaf_width_mm": 14,
+    "enclosure_leaf_thickness_mm": 5.8,
+    "enclosure_leaf_section_mm2": 81.2,
+    "previous_leaf_section_mm2": 31.5,
+    "rear_root_blend_radius_mm": 1.5,
+    "pitch_ear_outer_radius_mm": 9.5,
+    "pitch_nut_seat_floor_mm": 2.85,
+    "clear_clip_pad_gaps_mm": [
+      8.5,
+      9.5
+    ],
+    "board_and_usb_clear": true,
+    "pivot_bores_clear": true,
+    "physical_load_rating": "UNTESTED"
+  },
+  "serviceable_mount_v011": {
+    "style": "open-end-loadable 25mm M3 steel-hex-nut captive anchors",
+    "bracket_length_mm": 80.0,
+    "mount_pitch_mm": 60.0,
+    "anchor_count": 2,
+    "nut_loading": "axial slide before rail insertion",
+    "base_knob_diameter_mm": 18.0,
+    "tool_access_radius_mm": 5.5,
+    "physical_fit": "UNVERIFIED"
+  },
+  "clip_openings_in_order": [
+    "-X",
+    "+Z",
+    "-X",
+    "+Z"
+  ],
+  "nominal_cable_diameter_mm": 3.2,
+  "nominal_clip_throat_mm": 3.0,
+  "limitations": [
+    "18 sampled poses are not an exhaustive four-DOF motion proof",
+    "No minimum dynamic cable bend radius, connector, cable strain or sag validation",
+    "Nominal rail, camera board, metal hardware and cable dimensions",
+    "Slide-in M3 anchor requires open rail end or disassembly to insert",
+    "Printed clamp creep, tightening torque and layer strength untested",
+    "Actual printer travel, torque, vibration and thermal clearance unverified"
+  ]
+}
