@@ -1,0 +1,19 @@
+revision,component,quantity,nominal_spec,status
+V012,First tapered arm with two U cable clips,1,Reused V010 35mm pivot spacing,CAD PROTOTYPE
+V012,Second tapered arm with two U cable clips,1,Reused V010 35mm pivot spacing,CAD PROTOTYPE
+V012,Original M4 scalloped hand knob,3,Reused 23mm elbow pitch and wrist wheels,CAD PROTOTYPE
+V012,Small M4 captive-nut base handwheel,1,18mm OD with M4 hex nut rotated by wheel,CAD PROTOTYPE
+V012,Stationary M4 base pivot bolt,1,M4x25 reversed head captured in bracket hex pocket,UNVERIFIED PHYSICAL
+V012,Base thrust washer,1,8.8mm OD 0.5mm model,UNVERIFIED PHYSICAL
+V012,Extended printed mounting plate,1,80mm along rail 60mm mount pitch midpoint mouth guide,CAD PROTOTYPE
+V012,Printed M3 T-slot captive-nut slide,2,25mm V5 undercut profile with localized front-loaded hex pocket,CAD PROTOTYPE
+V012,Steel M3 hex nut,2,ISO nominal 5.5mm across flats 2.4mm height,UNVERIFIED PHYSICAL
+V012,M3 socket mounting bolt,2,M3x10 nominal 5.5mm socket head,UNVERIFIED PHYSICAL
+V012,M3 flat washer,2,7.0mm OD 0.8mm thick,UNVERIFIED PHYSICAL
+V012,Relieved captive camera shell,1,Reused V010 with wrist accommodation,CAD PROTOTYPE
+V012,Removable camera bezel,1,Reused V004 geometry,HISTORIC REUSED
+V012,Wrist adapter,1,Reused V010 reinforced wrist,CAD PROTOTYPE
+V012,Other M4 joint fasteners with retained hex interfaces,3,Elbow pitch wrist original M4 hardware,UNVERIFIED PHYSICAL
+V012,M2.5 bezel screw,4,Nominal assembly reference,UNVERIFIED PHYSICAL
+V012,ESP32-CAM-MB camera and programmer module,1,Nominal geometric envelope,UNVERIFIED PHYSICAL
+V012,USB power cable,1,Nominal 3.2mm OD reference,UNVERIFIED PHYSICAL

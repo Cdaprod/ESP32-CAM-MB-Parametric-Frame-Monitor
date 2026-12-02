@@ -1,4 +1,4 @@
-"""Dependency-free canonical V011 repository integrity test.
+"""Dependency-free canonical V012 repository integrity test.
 
 Checks actual embedded previews, all local links in release-facing documentation,
 source-of-truth CAD metrics and active export paths. Does not claim physical safety.
@@ -20,7 +20,7 @@ release = json.loads(must_exist("docs/CURRENT_RELEASE.json").read_text())
 report = json.loads(must_exist(release["validation"]).read_text())
 manifest = json.loads(must_exist(release["manifest"]).read_text())
 summary = report["summary"]
-assert must_exist("VERSION").read_text().strip() == release["release"] == "V011"
+assert must_exist("VERSION").read_text().strip() == release["release"] == "V012"
 assert release["is_current"]
 assert summary["revision"] == manifest["revision"] == release["release"]
 assert summary["status"] == "PASS CAD-only"
@@ -40,8 +40,8 @@ for name in release["new_stls"]:
     must_exist(name.replace("stl/", "step/").replace(".stl", ".step"))
 
 readme = must_exist("README.md").read_text()
-assert "**Current development release: V011" in readme
-assert "V011" in readme and "M3" in readme
+assert "**Current development release: V012" in readme
+assert "V012" in readme and "M3" in readme
 
 DOCS = [
     "README.md", "docs/README.md", "docs/RELEASE_INDEX.md",
@@ -67,14 +67,14 @@ for image_path in release["previews"]:
     assert f"]({image_path})" in readme, image_path
 
 assert len(release["previews"]) == 12
-assert must_exist("docs/BOM.csv").read_bytes() == must_exist("docs/BOM_V011.csv").read_bytes()
+assert must_exist("docs/BOM.csv").read_bytes() == must_exist("docs/BOM_V012.csv").read_bytes()
 with must_exist("docs/BOM.csv").open(newline="") as f:
     bom = list(csv.DictReader(f))
-assert bom and all(row["revision"] == "V011" for row in bom)
+assert bom and all(row["revision"] == "V012" for row in bom)
 
 # Published current engineering notes must describe the actual active mounting.
 notes=must_exist(release["engineering_notes"]).read_text()
 assert "M3" in notes and "80 mm" in notes and "unverified" in notes.lower()
-assert report["serviceable_mount_v011"]["anchor_count"] == 2
+assert report["serviceable_mount_v012"]["anchor_count"] == 2
 assert must_exist("previews/v009_full_assembly.png").is_file()
-print("PASS: V011 README/docs image links, canonical JSON, actual PNGs, STEP/STLs and metrics")
+print("PASS: V012 README/docs image links, canonical JSON, actual PNGs, STEP/STLs and metrics")

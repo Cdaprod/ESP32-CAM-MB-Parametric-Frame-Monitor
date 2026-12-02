@@ -1,12 +1,12 @@
 {
-  "release": "V011",
+  "release": "V012",
   "is_current": true,
-  "status": "CAD-only V011 serviceable M3 captive-nut mount; physical fitting and preload unverified",
+  "status": "CAD-only V012 localized hex-pocket anchor; physical fit and preload unverified",
   "repository": "Cdaprod/ESP32-CAM-MB-Parametric-Frame-Monitor",
   "default_branch": "main",
   "source": "src/build.py",
   "config": "src/frame_monitor/config.py",
-  "assembly_step": "step/COMPLETE_4040_ESP32_CAM_MB_ASSEMBLY_V011.step",
+  "assembly_step": "step/COMPLETE_4040_ESP32_CAM_MB_ASSEMBLY_V012.step",
   "new_stls": [
     "stl/V010_first_arm.stl",
     "stl/V010_second_arm.stl",
@@ -14,27 +14,27 @@
     "stl/V010_relieved_camera_shell.stl",
     "stl/V010_wrist_adapter.stl",
     "stl/V011_extended_mount_plate.stl",
-    "stl/V011_M3_captive_slide_anchor.stl",
+    "stl/V012_M3_captive_hex_anchor.stl",
     "stl/V011_M4_base_nut_thumbwheel.stl"
   ],
   "previews": [
-    "previews/v011_arm_pair.png",
-    "previews/v011_cable_guides.png",
-    "previews/v011_camera_shell.png",
-    "previews/v011_first_arm_isolated.png",
-    "previews/v011_full_assembly.png",
-    "previews/v011_second_arm_isolated.png",
-    "previews/v011_thumbwheel.png",
-    "previews/v011_wrist_20_degrees.png",
-    "previews/v011_anchor_captive_nut.png",
-    "previews/v011_extended_plate_rear.png",
-    "previews/v011_base_nut_wheel.png",
-    "previews/v011_tool_access_assembled.png"
+    "previews/v012_arm_pair.png",
+    "previews/v012_cable_guides.png",
+    "previews/v012_camera_shell.png",
+    "previews/v012_first_arm_isolated.png",
+    "previews/v012_full_assembly.png",
+    "previews/v012_second_arm_isolated.png",
+    "previews/v012_thumbwheel.png",
+    "previews/v012_wrist_20_degrees.png",
+    "previews/v012_anchor_captive_nut.png",
+    "previews/v012_extended_plate_rear.png",
+    "previews/v012_base_nut_wheel.png",
+    "previews/v012_tool_access_assembled.png"
   ],
-  "manifest": "docs/manifest_v011.json",
-  "validation": "docs/validation_v011.json",
+  "manifest": "docs/manifest_v012.json",
+  "validation": "docs/validation_v012.json",
   "bom": "docs/BOM.csv",
-  "engineering_notes": "docs/ENGINEERING_NOTES_V011.md",
+  "engineering_notes": "docs/ENGINEERING_NOTES_V012.md",
   "clip_count": 4,
   "nominal_cable_diameter_mm": 3.2,
   "clip_seat_diameter_mm": 3.8,
@@ -56,5 +56,5 @@
     8.5,
     9.5
   ],
-  "mounting_interface": "80mm extended bracket, 60mm M3 pitch; two independent 25mm end-loaded printed sliding T-nuts with steel M3 nuts and central mouth guide"
+  "mounting_interface": "80mm bracket, 60mm M3 pitch; two 25mm anchors with localized front-loaded steel M3 hex pockets"
 }

@@ -1,6 +1,6 @@
 # V012 — Localized front-loaded M3 hex pocket
 
-**Status: unqualified CAD candidate, not yet the published release.** This design
+**Status: current CAD design, physical qualification pending.** This design
 corrects the V011 printed anchor's long longitudinal nut-entry tunnel. Actual
 printer 4040 dimensions, wall thickness, printer-load safety and clamp preload
 have **not** been physically qualified.
@@ -61,5 +61,8 @@ a stepped nut insertion sweep, restored axial stock, centerline back stock
 and nominal rail interferences. It does **not** prove minimum wall thickness,
 service torque, layer adhesion or mechanical strength.
 
-V011 source and artifacts are retained intentionally until the V012 candidate
-passes CI and physical fit review; do not label this prototype as qualified.
+V011 source and artifacts remain historical. V012 uses the inherited 80 mm bracket and 18 mm wheel. Do not label this prototype as physically qualified.
+
+## Inherited assembly interfaces
+
+The 80 mm bracket retains the 60 mm M3 screw pitch and 18 mm M4 base wheel. Physical fit, preload, fatigue and printed strength remain unverified.

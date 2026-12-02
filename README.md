@@ -1,34 +1,34 @@
 # ESP32-CAM-MB · Parametric Frame Monitor
 
-**V011 — Serviceable M3 captive-nut T-slot anchors, extended bracket and smaller base wheel.**
+**V012 — Localized M3 hex-pocket T-slot anchors, extended bracket and smaller base wheel.**
 
 Built by [Cdaprod](https://github.com/Cdaprod) with **Python + CadQuery**, real STEP/STL models, and actual geometry-derived renders.
 
-**Current development release: V011 (CAD-only prototype; NOT print-qualified).** Real cable bending, snap-fit fatigue, 4040 rail fit, camera connector geometry, fastener preload, and full printer travel remain physically unverified.
+**Current development release: V012 (CAD-only prototype; NOT print-qualified).** Real cable bending, snap-fit fatigue, 4040 rail fit, camera connector geometry, fastener preload, and full printer travel remain physically unverified.
 
 **Print-readiness audit:** [12 prioritized, source-verified defects and acceptance gates](docs/PRINT_READINESS_AUDIT_V010.md) · [GitHub issue #5](https://github.com/Cdaprod/ESP32-CAM-MB-Parametric-Frame-Monitor/issues/5). **Do not install V010 on a moving printer** based only on CAD watertightness or screenshot appearance.
 
-## V011 — printable M3 sliding anchors and accessible fasteners
+## V012 — printable M3 sliding anchors and accessible fasteners
 
-The latest assembled bracket is **80 mm long** (along the 4040 extrusion) with two **M3x10 clamp screws on 60 mm pitch** at ±30 mm from the original pivot center. This moves both socket-head pockets out of the 18 mm base wheel's tool-access zone. Two **25 mm long independent printed T-slot slides** replace the previous V010 metal M5 sliding nuts in the active assembly. Each printed slide holds a standard **steel M3 hex nut (5.5 mm AF)** in a 5.7 mm-wide axial-loading tunnel; M3 screws and washers provide clamp force. The nominal 4040 profile is photo-derived, so physical slot fit remains unverified.
+The latest assembled bracket is **80 mm long** (along the 4040 extrusion) with two **M3x10 clamp screws on 60 mm pitch** at ±30 mm from the original pivot center. This moves both socket-head pockets out of the 18 mm base wheel's tool-access zone. Two **25 mm long independent printed T-slot slides** replace the previous V010 metal M5 sliding nuts in the active assembly. Each printed slide holds a standard **steel M3 hex nut (5.5 mm AF)** in a localized 5.7 mm across-flats hexagonal pocket, with no longitudinal loading tunnel; M3 screws and washers provide clamp force. The nominal 4040 profile is photo-derived, so physical slot fit remains unverified.
 
-**Installation:** Insert an M3 steel nut from the *end* of each printed key, align the threaded center with its cross-hole, feed the M3 bolts through the bracket and into the nuts, then slide the completed anchors into the **open end of the extrusion slot**. They are **not roll-in T-nuts**. The existing V010 metal-fastener geometry remains preserved in the historical assets, but is not used by the active V011 assembly.
+**Installation:** Insert an M3 steel nut through the *slot-mouth face* of each loose printed key, align the threaded center with its cross-hole, feed the M3 bolts through the bracket and into the nuts, then slide the completed anchors into the **open end of the extrusion slot**. They are **not roll-in T-nuts**. The existing V010 metal-fastener geometry remains preserved in the historical assets, but is not used by the active V012 assembly.
 
 The first pivot now uses an **18 mm rotating thumbwheel with captive M4 steel nut** and an **M4x25 bolt with a stationary hex head trapped in the bracket pocket**. The other three M4 knobs retain their original 23 mm form and retained bolt-head engagement. A nominal 5.5 mm radial screwdriver approach region is checked at both outboard M3 bolt stations with the articulated assembly installed.
 
 **Actual CAD images:**
 
-![25 mm printed undercut T-slot anchor with captive M3 steel nut](previews/v011_anchor_captive_nut.png)
+![25 mm printed undercut T-slot anchor with captive M3 steel nut](previews/v012_anchor_captive_nut.png)
 
-![80 mm rail-bearing bracket rear face and two outboard M3 stations](previews/v011_extended_plate_rear.png)
+![80 mm rail-bearing bracket rear face and two outboard M3 stations](previews/v012_extended_plate_rear.png)
 
-![18 mm first articulation knob with captive M4 nut](previews/v011_base_nut_wheel.png)
+![18 mm first articulation knob with captive M4 nut](previews/v012_base_nut_wheel.png)
 
-![Installed M3 clamp screws with tool-access cylinders](previews/v011_tool_access_assembled.png)
+![Installed M3 clamp screws with tool-access cylinders](previews/v012_tool_access_assembled.png)
 
-![Updated V011 structural load-path preview](previews/v011_load_path.png)
+![Updated V012 structural load-path preview](previews/v012_load_path.png)
 
-[**V011 engineering notes and installation limits**](docs/ENGINEERING_NOTES_V011.md) · [**V011 BOM**](docs/BOM_V011.csv) · [Current assembly STEP](step/COMPLETE_4040_ESP32_CAM_MB_ASSEMBLY_V011.step) · [Extended plate STEP](step/V011_extended_mount_plate.step) · [Extended plate STL](stl/V011_extended_mount_plate.stl) · [Individual M3 slide STEP](step/V011_M3_captive_slide_anchor.step) · [Individual M3 slide STL](stl/V011_M3_captive_slide_anchor.stl) · [Small knob STL](stl/V011_M4_base_nut_thumbwheel.stl)
+[**V012 engineering notes and installation limits**](docs/ENGINEERING_NOTES_V012.md) · [**V012 BOM**](docs/BOM_V012.csv) · [Current assembly STEP](step/COMPLETE_4040_ESP32_CAM_MB_ASSEMBLY_V012.step) · [Extended plate STEP](step/V011_extended_mount_plate.step) · [Extended plate STL](stl/V011_extended_mount_plate.stl) · [Individual M3 slide STEP](step/V012_M3_captive_hex_anchor.step) · [Individual M3 slide STL](stl/V012_M3_captive_hex_anchor.stl) · [Small knob STL](stl/V011_M4_base_nut_thumbwheel.stl)
 
 **Print status: CAD-only; not a print-qualified machine component.** Verify slot section with calipers, load path, washer seating, nut insertion, bolt length, PETG-layer orientation, clamping creep, and full printer clearance before powering the machine. Secure the camera with a safety tether during first installation.
 
@@ -56,7 +56,7 @@ Print-ready bracket exports are *not claimed*: physical slot fit, fastener prelo
 
 ## Explore the latest assembly in 3D
 
-[![Open the current interactive 3D assembly viewer](previews/v011_full_assembly.png)](viewer/index.html)
+[![Open the current interactive 3D assembly viewer](previews/v012_full_assembly.png)](viewer/index.html)
 
 **[Open/download the current interactive offline HTML viewer](viewer/index.html)** · [Complete color-coded GLB](viewer/COMPLETE_ASSEMBLY.glb) · [Viewer version and checksums](viewer/release.json)
 
@@ -67,7 +67,7 @@ Orbit, zoom and toggle individual component groups in the standalone viewer. The
 
 **Cable insertion access:** Alternating clip centers are now 13 mm apart on the first arm and 14 mm on the second, leaving **8.5 mm and 9.5 mm clear between reinforced pads**. The routing groove and entry/exit anchors are revised to match. The nominal 3.0 mm throat still needs a physical cable-retention coupon.
 
-![Reinforced housing, wrist, pitch upright and extrusion root from actual CAD](previews/v011_load_path.png)
+![Reinforced housing, wrist, pitch upright and extrusion root from actual CAD](previews/v012_load_path.png)
 
 Use the current [wrist STEP](step/V010_wrist_adapter.step) / [STL](stl/V010_wrist_adapter.stl) and [mount STEP](step/V010_mount_plate.step) / [STL](stl/V010_mount_plate.stl). Historical V004/V006 exports remain preserved. See [structural dimensions, checks and remaining acceptance gates](docs/ENGINEERING_NOTES_V010.md).
 
@@ -80,21 +80,21 @@ The V008/V009 cable supports were essentially two long arms carrying the wire fa
 
 V010 retains the **35 mm pivot-center spacing**, horizontal 4040 rail, left-side mounting plate, metal M5 T-nuts, four hand-operated M4 adjustment joints and captive camera housing. It replaces the outboard ring-and-web guide with **two integral sidewall cable seats on each articulating link**. The clip entry sides alternate (-X, +Z, -X, +Z in each link's local geometry). The nominal 3.2 mm USB cable now follows the link bodies, with unconstrained transitions at the articulated joints.
 
-![Both V010 printed arms from actual CAD](previews/v011_arm_pair.png)
+![Both V010 printed arms from actual CAD](previews/v012_arm_pair.png)
 
 ### Isolated mechanical components
 
-![First structural arm and two alternating U-clips](previews/v011_first_arm_isolated.png)
+![First structural arm and two alternating U-clips](previews/v012_first_arm_isolated.png)
 
-![Second structural arm and two alternating U-clips](previews/v011_second_arm_isolated.png)
+![Second structural arm and two alternating U-clips](previews/v012_second_arm_isolated.png)
 
-![Scalloped M4 hand knob, retaining the original hex-nut interface](previews/v011_thumbwheel.png)
+![Scalloped M4 hand knob, retaining the original hex-nut interface](previews/v012_thumbwheel.png)
 
-![Camera shell with shallow triangular reliefs](previews/v011_camera_shell.png)
+![Camera shell with shallow triangular reliefs](previews/v012_camera_shell.png)
 
-![Assembled V010 cable routing and guides](previews/v011_cable_guides.png)
+![Assembled V010 cable routing and guides](previews/v012_cable_guides.png)
 
-![Camera with independent wrist yaw at +20 degrees](previews/v011_wrist_20_degrees.png)
+![Camera with independent wrist yaw at +20 degrees](previews/v012_wrist_20_degrees.png)
 
 ### CAD validation results
 
@@ -116,11 +116,11 @@ V010 retains the **35 mm pivot-center spacing**, horizontal 4040 rail, left-side
 
 The 3.0 mm throat is narrower than the nominal 3.2 mm cable. Whether the printed plastic and actual cable jacket can tolerate repeated insertion **has not been established**. Cable routing uses one continuous round sweep over exact tangent arcs, but is still *reference geometry*, not a strain-controlled flexible cable simulation. Modeled bends can be tighter than the requested 6 mm; inspect the achieved radius in the validation JSON.
 
-## Download the inherited V010 components and V011 assembly
+## Download the inherited V010 components and V012 assembly
 
 | Item | STEP | Printable STL |
 |---|---|---|
-| Entire installed assembly | [V011 assembly](step/COMPLETE_4040_ESP32_CAM_MB_ASSEMBLY_V011.step) | — |
+| Entire installed assembly | [V011 assembly](step/COMPLETE_4040_ESP32_CAM_MB_ASSEMBLY_V012.step) | — |
 | First tapered arm | [STEP](step/V010_first_arm.step) | [STL](stl/V010_first_arm.stl) |
 | Second tapered arm | [STEP](step/V010_second_arm.step) | [STL](stl/V010_second_arm.stl) |
 | Scalloped hand knob (print four) | [STEP](step/V010_scalloped_thumbwheel.step) | [STL](stl/V010_scalloped_thumbwheel.stl) |
