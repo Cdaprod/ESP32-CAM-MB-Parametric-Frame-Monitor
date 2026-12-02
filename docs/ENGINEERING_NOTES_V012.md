@@ -62,3 +62,7 @@ and nominal rail interferences. It does **not** prove minimum wall thickness,
 service torque, layer adhesion or mechanical strength.
 
 V011 source and artifacts remain historical. V012 uses the inherited 80 mm bracket and 18 mm wheel. Do not label this prototype as physically qualified.
+
+## Inherited assembly interfaces
+
+The 80 mm bracket retains the 60 mm M3 screw pitch and 18 mm M4 base wheel. Physical fit, preload, fatigue and printed strength remain unverified.
