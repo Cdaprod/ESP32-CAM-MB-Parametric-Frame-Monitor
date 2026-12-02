@@ -16,6 +16,7 @@ assert meta["viewer_glb"]==release["viewer_glb"]=="viewer/COMPLETE_ASSEMBLY.glb"
 assert release["viewer_manifest"]=="viewer/release.json"
 assert meta["fully_offline"] and meta["standalone_html"]
 assert meta["part_count"]==len(meta["component_names"])==34
+assert sum(n.startswith('V012_M3_hex_anchor_') for n in meta['component_names'])==2
 assert meta["plotly_mesh_policy"]=="all_faces", "Viewer must not drop triangles"
 assert len(meta["plotly_face_counts"])==34
 assert set(meta["plotly_face_counts"])==set(meta["component_names"])
@@ -39,7 +40,7 @@ readme=(ROOT/"README.md").read_text()
 assert readme.index("## Explore the latest assembly in 3D")<readme.index("## Why V010 exists")
 for p in ("viewer/index.html","viewer/COMPLETE_ASSEMBLY.glb","viewer/release.json"):
     assert f"]({p})" in readme
-print(f"PASS current {version} offline viewer, GLB, 29 components, STEP and 12 preview images")
+print(f"PASS current {version} offline viewer, GLB, 34 components, STEP and 12 preview images")
 
 assert 'aria-label="Component visibility"' in html
 assert html.count('class="group-toggle"')==4
