@@ -1,12 +1,13 @@
-name: V010 complete parametric CAD assembly, clearance and release
+name: V011 complete parametric CAD assembly, clearance and release
 on:
   push:
-    branches: [main, design/v010-integrated-cable-clips]
+    branches: [main]
     paths:
       - 'src/build.py'
       - 'src/frame_monitor/**'
-      - 'tests/test_v010_outputs.py'
       - 'tests/test_cable_arcs.py'
+      - 'src/build_orca_project.py'
+      - 'tests/test_v011_outputs.py'
       - 'src/build_mount_interface.py'
       - 'tests/test_mount_interface.py'
       - 'tests/test_finish_features.py'
@@ -19,7 +20,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: v010-cad-${{ github.ref }}
+  group: v011-cad-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   build-validate-render:
@@ -39,13 +40,13 @@ jobs:
           python -m pip install -r requirements.txt
       - name: Verify articulated tangent-arc cable route
         run: python tests/test_cable_arcs.py
-      - name: Generate V010 STEP and four printable STLs
+      - name: Generate V011 STEP and eight source-generated printable STLs
         run: python src/build.py build
-      - name: Verify 18 articulated cable poses and single-body watertight meshes
+      - name: Verify 18 articulated poses, M3 nut channels, tooling reach, and watertight meshes
         run: python src/build.py validate
-      - name: Verify finished edges on all seven printable parts
+      - name: Verify finished edges on all nine printable designs
         run: python tests/test_finish_features.py
-      - name: Render eight geometry-derived engineering previews
+      - name: Render twelve geometry-derived engineering previews
         run: xvfb-run -a python src/build.py render
       - name: Generate 2020 and 4040 parametric mounting-interface artifacts
         run: xvfb-run -a python src/build.py mounts
@@ -54,49 +55,39 @@ jobs:
       - name: Verify current viewer, GLB and previews belong to the same release
         run: python tests/test_viewer_current.py
       - name: Verify obsolete 11-piece Orca project is quarantined
-        run: python -c "from pathlib import Path; assert Path('orca/ARCHIVED_V010_legacy_unfastened_key.3mf').exists(); assert not Path('orca/V010_printed_parts.3mf').exists()"
+        run: python -c "from pathlib import Path; assert Path('orca/ARCHIVED_V010_legacy_unfastened_key.3mf').exists(); assert not Path('orca/V011_printed_parts.3mf').exists()"
       - name: Verify real PNGs, CAD exports, BOM and current-release metadata
-        run: python tests/test_v010_outputs.py
-      - name: Commit verified CAD outputs to V010 design branch
-        if: github.event_name == 'push' && github.ref == 'refs/heads/design/v010-integrated-cable-clips'
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add step/*V010.step step/V010_*.step stl/V010_*.stl previews/v010_*.png viewer/index.html viewer/COMPLETE_ASSEMBLY.glb viewer/release.json docs/manifest_v010.json docs/validation_v010.json step/MOUNT_*.step stl/MOUNT_*.stl previews/mount_*.png viewer/mount_interface.html viewer/mount_interface_release.json docs/mount_interface_manifest.json
-          if git diff --cached --quiet; then
-            echo 'All generated models already match the committed sources.'
-          else
-            git commit -m 'build(cad): publish verified V010 assembly and real previews [skip ci]'
-            git push origin HEAD:design/v010-integrated-cable-clips
-          fi
+        run: python tests/test_v011_outputs.py
       - name: Commit regenerated finished CAD exports and PNGs to main
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add step/*V010.step step/V010_*.step stl/V010_*.stl previews/v010_*.png viewer/index.html viewer/COMPLETE_ASSEMBLY.glb viewer/release.json docs/manifest_v010.json docs/validation_v010.json step/MOUNT_*.step stl/MOUNT_*.stl previews/mount_*.png viewer/mount_interface.html viewer/mount_interface_release.json docs/mount_interface_manifest.json
+          git add step/*V011.step step/V010_*.step step/V011_*.step stl/V010_*.stl stl/V011_*.stl previews/v011_*.png viewer/index.html viewer/COMPLETE_ASSEMBLY.glb viewer/release.json docs/manifest_v011.json docs/validation_v011.json step/MOUNT_*.step stl/MOUNT_*.stl previews/mount_*.png viewer/mount_interface.html viewer/mount_interface_release.json docs/mount_interface_manifest.json
           if git diff --cached --quiet; then
             echo 'Finished exports already match their generator.'
           else
-            git commit -m 'build(cad): publish finished V010 STEP STL and real preview PNGs [skip ci]'
+            git commit -m 'build(cad): publish finished V011 STEP STL and real preview PNGs [skip ci]'
             git push origin HEAD:main
           fi
-      - name: Archive complete V010 models, previews and validation artifacts
+      - name: Archive complete V011 models, previews and validation artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: ESP32-CAM-MB-V010-verified-CAD
+          name: ESP32-CAM-MB-V011-verified-CAD
           if-no-files-found: error
           path: |
-            step/*V010.step
+            step/*V011.step
+            step/V010_*.step
             stl/V010_*.stl
-            previews/v010_*.png
+            stl/V011_*.stl
+            previews/v011_*.png
             viewer/index.html
             viewer/COMPLETE_ASSEMBLY.glb
             viewer/release.json
-            docs/manifest_v010.json
-            docs/validation_v010.json
-            docs/BOM_V010.csv
-            docs/ENGINEERING_NOTES_V010.md
+            docs/manifest_v011.json
+            docs/validation_v011.json
+            docs/BOM_V011.csv
+            docs/ENGINEERING_NOTES_V011.md
             step/MOUNT_*.step
             stl/MOUNT_*.stl
             previews/mount_*.png

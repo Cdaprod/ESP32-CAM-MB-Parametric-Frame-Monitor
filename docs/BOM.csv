@@ -1,14 +1,19 @@
 revision,component,quantity,nominal_spec,status
-V010,First tapered arm with two U cable clips,1,35mm pivot spacing and 3.8mm cable seats,CAD VERIFIED
-V010,Second tapered arm with two U cable clips,1,35mm pivot spacing and 3.8mm cable seats,CAD VERIFIED
-V010,Scalloped M4 printed hand knob,4,23mm 12-sided 7mm thick,CAD VERIFIED
-V010,Relieved captive camera shell,1,V006 interfaces with shallow 0.8mm side pockets,CAD VERIFIED
-V010,Removable camera bezel,1,Reused V004 geometry,HISTORIC REUSED
-V010,Metal M5 T-nut,2,Nominal recovered 4040 profile,UNVERIFIED PHYSICAL
-V010,M5 bolt,2,Nominal x8mm model,UNVERIFIED PHYSICAL
-V010,Printed mounting plate with integral locating ribs,1,V010 heel ribs plus 49mm indexed footprint and metal nut keepouts,CAD PROTOTYPE
-V010,M4 pivot fastener and captive nut,4,Base M4x30; elbow M4x25; pitch M4x25; wrist M4x19,UNVERIFIED PHYSICAL
-V010,Wrist adapter,1,Broad spine and continuous journal heel ribs,CAD PROTOTYPE
-V010,M2.5 bezel screw,4,Nominal model,UNVERIFIED PHYSICAL
-V010,ESP32-CAM-MB camera and programmer module,1,Nominal geometric envelope,UNVERIFIED PHYSICAL
-V010,USB power cable,1,Nominal 3.2mm OD and real bend/boot unknown,UNVERIFIED PHYSICAL
+V011,First tapered arm with two U cable clips,1,Reused V010 35mm pivot spacing,CAD PROTOTYPE
+V011,Second tapered arm with two U cable clips,1,Reused V010 35mm pivot spacing,CAD PROTOTYPE
+V011,Original M4 scalloped hand knob,3,Reused 23mm elbow pitch and wrist wheels,CAD PROTOTYPE
+V011,Small M4 captive-nut base handwheel,1,18mm OD with M4 hex nut rotated by wheel,CAD PROTOTYPE
+V011,Stationary M4 base pivot bolt,1,M4x25 reversed head captured in bracket hex pocket,UNVERIFIED PHYSICAL
+V011,Base thrust washer,1,8.8mm OD 0.5mm model,UNVERIFIED PHYSICAL
+V011,Extended printed mounting plate,1,80mm along rail 60mm mount pitch midpoint mouth guide,CAD PROTOTYPE
+V011,Printed M3 T-slot captive-nut slide,2,25mm V5 undercut profile with open-end loading tunnel,CAD PROTOTYPE
+V011,Steel M3 hex nut,2,ISO nominal 5.5mm across flats 2.4mm height,UNVERIFIED PHYSICAL
+V011,M3 socket mounting bolt,2,M3x10 nominal 5.5mm socket head,UNVERIFIED PHYSICAL
+V011,M3 flat washer,2,7.0mm OD 0.8mm thick,UNVERIFIED PHYSICAL
+V011,Relieved captive camera shell,1,Reused V010 with wrist accommodation,CAD PROTOTYPE
+V011,Removable camera bezel,1,Reused V004 geometry,HISTORIC REUSED
+V011,Wrist adapter,1,Reused V010 reinforced wrist,CAD PROTOTYPE
+V011,Other M4 joint fasteners with retained hex interfaces,3,Elbow pitch wrist original M4 hardware,UNVERIFIED PHYSICAL
+V011,M2.5 bezel screw,4,Nominal assembly reference,UNVERIFIED PHYSICAL
+V011,ESP32-CAM-MB camera and programmer module,1,Nominal geometric envelope,UNVERIFIED PHYSICAL
+V011,USB power cable,1,Nominal 3.2mm OD reference,UNVERIFIED PHYSICAL
