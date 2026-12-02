@@ -16,8 +16,7 @@ def printable_parts():
             ('V010_relieved_camera_shell',wrist.shell()),
             ('V010_wrist_adapter',wrist.adapter()),
             ('V004_removable_camera_bezel',cad_parts.camera_bezel()),
-            ('V010_mount_plate',cad_parts.reinforced_base_plate()),
-            ('V004_recessed_alignment_key',cad_parts.alignment_key())]
+            ('V010_mount_plate',cad_parts.reinforced_base_plate())]
 
 
 def build(root:Path):

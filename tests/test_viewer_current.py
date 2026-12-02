@@ -15,9 +15,9 @@ assert meta["canonical_viewer"]==release["viewer"]=="viewer/index.html"
 assert meta["viewer_glb"]==release["viewer_glb"]=="viewer/COMPLETE_ASSEMBLY.glb"
 assert release["viewer_manifest"]=="viewer/release.json"
 assert meta["fully_offline"] and meta["standalone_html"]
-assert meta["part_count"]==len(meta["component_names"])==30
+assert meta["part_count"]==len(meta["component_names"])==29
 assert meta["plotly_mesh_policy"]=="all_faces", "Viewer must not drop triangles"
-assert len(meta["plotly_face_counts"])==30
+assert len(meta["plotly_face_counts"])==29
 assert set(meta["plotly_face_counts"])==set(meta["component_names"])
 assert all(n>0 for n in meta["plotly_face_counts"].values())
 assert meta["reference_cable_default_hidden"] is False
@@ -39,7 +39,7 @@ readme=(ROOT/"README.md").read_text()
 assert readme.index("## Explore the latest assembly in 3D")<readme.index("## Why V010 exists")
 for p in ("viewer/index.html","viewer/COMPLETE_ASSEMBLY.glb","viewer/release.json"):
     assert f"]({p})" in readme
-print(f"PASS current {version} offline viewer, GLB, 30 components, STEP and 8 preview images")
+print(f"PASS current {version} offline viewer, GLB, 29 components, STEP and 8 preview images")
 
 assert 'aria-label="Component visibility"' in html
 assert html.count('class="group-toggle"')==4

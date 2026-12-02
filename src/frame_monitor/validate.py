@@ -11,10 +11,36 @@ from .geometry import first_arm, second_arm, structural_checks
 from . import parts as cad_parts,wrist
 from .export import printable_parts
 
+def validate_integral_mount_key():
+    """Verify keyed mouth ribs, M5 bore access and steel nut keepouts."""
+    spec=cad_parts.P
+    plate=cad_parts.reinforced_base_plate()
+    half=spec.integrated_key_span_mm/2
+    guard=spec.nut_length/2+spec.integrated_key_nut_guard_mm
+    za,zb=-spec.mount_hole_pitch/2,spec.mount_hole_pitch/2
+    spans=((-half,za-guard),(za+guard,zb-guard),(zb+guard,half))
+    width=cad_parts.S.slot_mouth-2*cad_parts.S.slide_fit
+    for a,b in spans:
+        witness=cad_parts.block(-width/2,0,a,width,spec.integrated_key_projection_mm,b-a)
+        assert plate.intersect(witness).Volume()>=witness.Volume()-.01,('rib missing',a,b)
+    installed=cad_parts.b.install(plate)
+    rail=cad_parts.b.profile_rail(180)
+    assert installed.intersect(rail).Volume()<.01, 'Integral ribs intersect 4040 slot lips'
+    for z in (za,zb):
+        hole=cad_parts.cyl_y(cad_parts.S.mount_hole_d/2,10,0,-7,z)
+        assert plate.intersect(hole).Volume()<.01,('M5 bore blocked',z)
+        nut=cad_parts.steel_tnut(z)
+        assert installed.intersect(nut).Volume()<.01,('T-nut collision',z)
+    return {'style':'integral mouth ribs; V004 loose key excluded',
+            'keyed_footprint_mm':spec.integrated_key_span_mm,
+            'intervals_mm':spans,'metal_m5_clamps':2,'physical_fit':'UNVERIFIED'}
+
+
 
 def validate(root:Path):
     root=Path(root)
     (root/'stl').mkdir(exist_ok=True,parents=True)
+    key_contract=validate_integral_mount_key()
     meshes=[]
     for name,shape in printable_parts():
         assert shape.isValid() and len(shape.Solids())==1,(name,'invalid solid')
@@ -36,7 +62,7 @@ def validate(root:Path):
     for angles in CONFIG.sampled_poses:
         parts=components(*angles)
         shapes={name:solid for name,solid,*_ in parts}
-        assert len(shapes)==len(parts)==30,(angles,'component count')
+        assert len(shapes)==len(parts)==29,(angles,'component count')
         assert all(shape.isValid() for shape in shapes.values()),(angles,'invalid BREP')
         cable=shapes['V006_USB_outboard_cable_reference']
         sections=cable.Solids()
@@ -89,7 +115,7 @@ def validate(root:Path):
     }
     report={
       'summary':summary,'printable_meshes':meshes,'poses':poses,
-      'structural_sections':structure,
+      'structural_sections':structure,'integral_mount_key':key_contract,
       'clip_openings_in_order':['-X','+Z','-X','+Z'],
       'nominal_cable_diameter_mm':CONFIG.cable_diameter_mm,
       'nominal_clip_throat_mm':CONFIG.clip_throat_mm,

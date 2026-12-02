@@ -6,8 +6,7 @@ V010,Relieved captive camera shell,1,V006 interfaces with shallow 0.8mm side poc
 V010,Removable camera bezel,1,Reused V004 geometry,HISTORIC REUSED
 V010,Metal M5 T-nut,2,Nominal recovered 4040 profile,UNVERIFIED PHYSICAL
 V010,M5 bolt,2,Nominal x8mm model,UNVERIFIED PHYSICAL
-V010,Printed recessed alignment key,1,Reused V004 0.65mm recess,HISTORIC REUSED
-V010,Printed mounting plate,1,V010 paired root ribs and wheel relief,CAD PROTOTYPE
+V010,Printed mounting plate with integral locating ribs,1,V010 heel ribs plus 49mm indexed footprint and metal nut keepouts,CAD PROTOTYPE
 V010,M4 pivot fastener and captive nut,4,Base M4x30; elbow M4x25; pitch M4x25; wrist M4x19,UNVERIFIED PHYSICAL
 V010,Wrist adapter,1,Broad spine and continuous journal heel ribs,CAD PROTOTYPE
 V010,M2.5 bezel screw,4,Nominal model,UNVERIFIED PHYSICAL

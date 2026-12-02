@@ -24,6 +24,8 @@ def components(base=30,elbow=-30,pitch=12,wrist=0,with_cable=True):
                       'V004_second_arm':('V010_second_arm',second_arm(),b4.pose_two)}
         result=[]
         for name,shape,color,kind in parts:
+            if name=='V004_recessed_alignment_key':
+                continue  # V010 bracket has an integral key and M5 metal clamps
             if name=='V004_mount_plate':
                 name='V010_mount_plate'
                 shape=_install(b4.reinforced_base_plate(),lambda s:s)

@@ -32,11 +32,12 @@
   "clip_count": 4,
   "nominal_cable_diameter_mm": 3.2,
   "clip_seat_diameter_mm": 3.8,
-  "clip_throat_mm": 3.0,
+  "clip_throat_mm": 3,
   "sampled_poses": 18,
   "physical_qualification": "UNVERIFIED",
   "historical_baseline": "V009",
   "pending_work": [
+    "Rebuild old Orca 11-piece native plate as 10 objects from revised V010 STLs; archived plate is NOT current",
     "Physical USB jacket and clip fatigue qualification",
     "Full printer travel and cable bending",
     "Physical joint load and material qualification"
@@ -48,5 +49,6 @@
   "clip_clear_pad_gaps_mm": [
     8.5,
     9.5
-  ]
+  ],
+  "mounting_interface": "49 mm keyed footprint formed by three integral locating ribs outside metal M5 T-nut stations"
 }
