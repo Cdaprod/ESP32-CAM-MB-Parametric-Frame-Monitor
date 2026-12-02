@@ -2,7 +2,7 @@ name: Current release and asset integrity
 on:
   workflow_run:
     workflows:
-      - V011 complete parametric CAD assembly, clearance and release
+      - V012 complete parametric CAD assembly, clearance and release
     types: [completed]
   pull_request:
   push:
@@ -21,7 +21,7 @@ jobs:
   verify-current:
     # Pull-request CAD builds regenerate assets before checking hashes. This
     # standalone workflow only verifies published main artifacts afterward.
-    if: github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main'))
+    if: github.event_name != 'pull_request' && github.event_name != 'push' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
