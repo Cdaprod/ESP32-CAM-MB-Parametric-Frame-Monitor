@@ -6,6 +6,7 @@ All hardware fits and safe clamping torque remain physically unverified.
 """
 from __future__ import annotations
 from dataclasses import dataclass, replace
+from functools import lru_cache
 import math
 import cadquery as cq
 from . import parts as b4
@@ -33,6 +34,7 @@ class MountSpec:
 
 M=MountSpec()
 
+@lru_cache(maxsize=1)
 def anchor():
     """25mm T-head with an axial-loading M3 steel-nut tunnel.
 
@@ -57,6 +59,7 @@ def anchor():
                   cq.Vector(-1,0,0),cq.Vector(1,0,0)))
     return key.clean()
 
+@lru_cache(maxsize=1)
 def plate():
     """80mm face-bearing bracket with M3 holes at +/-30mm and midpoint guide."""
     s=replace(b4.S,mount_height=M.plate_length_mm,
@@ -78,6 +81,7 @@ def plate():
     v=v.cut(cyl_z(12,10,0,-17,14.5))
     return v.clean()
 
+@lru_cache(maxsize=1)
 def nut_local():
     """Schematic steel M3 nut, oriented with flats across Y to enter tunnel."""
     af=M.m3_nut_af_mm
@@ -89,26 +93,31 @@ def nut_local():
                        cq.Vector(-.1,0,0),cq.Vector(1,0,0)))
     return sh.clean()
 
+@lru_cache(maxsize=8)
 def anchor_installed(z):
     """Local key U positive inward; installed X=20-U, Y=10-V."""
     return anchor().rotate((0,0,0),(0,0,1),180).translate((20,10,z))
 
+@lru_cache(maxsize=8)
 def nut_installed(z):
     # Nut occupies U=1.8..4.2 inside the axial-loading channel.
     return nut_local().rotate((0,0,0),(0,0,1),180).translate((18.2,10,z))
 
+@lru_cache(maxsize=8)
 def bolt_installed(z):
     # Washer spans X=24.2..25.0 inside the M3 counterbore.
     # M3x10 runs X=25.0 down to X=15.0 (slot cavity bottom X=13.2).
     return b4.b.socket_cap_screw(3,M.m3_bolt_length_mm,5.5,3.0,2.5,
                          (25.0,10,z),'-x')
 
+@lru_cache(maxsize=8)
 def washer_installed(z):
     outer=b4.cyl(M.washer_od_mm/2,M.washer_thickness_mm,(24.2,10,z),(1,0,0))
     inner=b4.cyl(M.m3_clearance_mm/2,M.washer_thickness_mm+.2,
                  (24.1,10,z),(1,0,0))
     return outer.cut(inner).clean()
 
+@lru_cache(maxsize=1)
 def base_thumbwheel():
     """18mm printed M4 handwheel with a positively captured *steel nut*.
 
@@ -121,13 +130,16 @@ def base_thumbwheel():
     s=s.cut(b4.hex_pocket(7.2,4.0,(0,0,3.0)))
     return s.clean()
 
+@lru_cache(maxsize=1)
 def stationary_base_bolt():
     """M4x25 shaft points upward; captured hex head seats in base z=-6..-3."""
     return b4.m4_bolt(25).rotate((0,0,0),(1,0,0),180).translate((0,-17,-3))
 
+@lru_cache(maxsize=1)
 def base_nut():
     return b4.m4_nut().translate((0,-17,18.5))
 
+@lru_cache(maxsize=1)
 def base_washer():
     body=cyl_z(4.4,.5,0,-17,15)
     return body.cut(cyl_z(2.2,.7,0,-17,14.9)).clean()
