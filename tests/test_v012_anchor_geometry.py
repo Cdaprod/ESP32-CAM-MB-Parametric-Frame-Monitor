@@ -35,9 +35,9 @@ for z in (-10, -7, 7, 10):
     assert anchor.isInside(cq.Vector(2.6, 0, z), 1e-5), (
         "Uncut shoulder stock missing", z)
 
-# At the screw center a back ligament remains from U=4.45 towards the slot floor.
+# The centerline is intentionally drilled; sample solid material adjacent to the bore.\n# A back ligament remains from U=4.45 towards the slot floor.
 for x in (4.65, 5.0, 5.5, 6.0):
-    assert anchor.isInside(cq.Vector(x, 0, 0), 1e-5), (
+    assert anchor.isInside(cq.Vector(x, 2.0, 0), 1e-5), (
         "Back load-bearing ligament missing", x)
 
 # Material is restored relative to the V011 axial loading channel.
