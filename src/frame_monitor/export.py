@@ -6,7 +6,7 @@ import cadquery as cq
 from .config import CONFIG
 from .assembly import components
 from .geometry import first_arm,second_arm
-from . import parts as cad_parts,wrist,mount_v011
+from . import parts as cad_parts,wrist,mount_v012
 
 
 def printable_parts():
@@ -16,9 +16,9 @@ def printable_parts():
             ('V010_relieved_camera_shell',wrist.shell()),
             ('V010_wrist_adapter',wrist.adapter()),
             ('V004_removable_camera_bezel',cad_parts.camera_bezel()),
-            ('V011_extended_mount_plate',mount_v011.plate()),
-            ('V011_M3_captive_slide_anchor',mount_v011.anchor()),
-            ('V011_M4_base_nut_thumbwheel',mount_v011.base_thumbwheel())]
+            ('V011_extended_mount_plate',mount_v012.plate()),
+            ('V012_M3_captive_hex_anchor',mount_v012.anchor()),
+            ('V011_M4_base_nut_thumbwheel',mount_v012.base_thumbwheel())]
 
 
 def build(root:Path):
@@ -26,7 +26,7 @@ def build(root:Path):
     for folder in ('step','stl','docs','previews'):
         (root/folder).mkdir(exist_ok=True,parents=True)
     for name,shape in printable_parts():
-        if not name.startswith(("V010_", "V011_")): continue
+        if not name.startswith(("V010_", "V011_", "V012_")): continue
         assert shape.isValid() and len(shape.Solids())==1,name
         cq.exporters.export(shape,str(root/'step'/f'{name}.step'))
         cq.exporters.export(shape,str(root/'stl'/f'{name}.stl'),tolerance=.08,angularTolerance=.12)
@@ -35,13 +35,13 @@ def build(root:Path):
     for name,shape,color,kind in parts:
         assert shape.isValid(),name
         assembly.add(shape,name=name,color=cq.Color(*color))
-    assembly.save(str(root/'step'/'COMPLETE_4040_ESP32_CAM_MB_ASSEMBLY_V011.step'),exportType='STEP')
+    assembly.save(str(root/'step'/'COMPLETE_4040_ESP32_CAM_MB_ASSEMBLY_V012.step'),exportType='STEP')
     manifest={
       'revision':CONFIG.release,'generator':'src/build.py',
       'parameters':asdict(CONFIG),'component_count':len(parts),
       'components':[{'name':name,'kind':kind} for name,shape,color,kind in parts],
-      'new_printable':[name for name,_ in printable_parts() if name.startswith(('V010_','V011_'))],
-      'base':'V010 articulation and cable path; V011 extended M3 captive-nut mount and smaller base wheel'
+      'new_printable':[name for name,_ in printable_parts() if name.startswith(('V010_','V011_','V012_'))],
+      'base':'V010 articulation and cable path; V011 bracket and wheel; V012 localized hex anchors'
     }
-    (root/'docs'/'manifest_v011.json').write_text(json.dumps(manifest,indent=2)+'\n')
+    (root/'docs'/'manifest_v012.json').write_text(json.dumps(manifest,indent=2)+'\n')
     return parts
