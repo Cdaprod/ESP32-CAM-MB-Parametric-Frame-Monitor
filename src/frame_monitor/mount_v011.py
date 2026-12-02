@@ -98,15 +98,15 @@ def nut_installed(z):
     return nut_local().rotate((0,0,0),(0,0,1),180).translate((18.2,10,z))
 
 def bolt_installed(z):
-    # Washer spans X=24..24.8 inside the M3 counterbore.
-    # M3x10 runs X=24.8 down to X=14.8 (slot cavity bottom X=13.2).
+    # Washer spans X=24.2..25.0 inside the M3 counterbore.
+    # M3x10 runs X=25.0 down to X=15.0 (slot cavity bottom X=13.2).
     return b4.b.socket_cap_screw(3,M.m3_bolt_length_mm,5.5,3.0,2.5,
-                         (24.8,10,z),'-x')
+                         (25.0,10,z),'-x')
 
 def washer_installed(z):
-    outer=b4.cyl(M.washer_od_mm/2,M.washer_thickness_mm,(24,10,z),(1,0,0))
+    outer=b4.cyl(M.washer_od_mm/2,M.washer_thickness_mm,(24.2,10,z),(1,0,0))
     inner=b4.cyl(M.m3_clearance_mm/2,M.washer_thickness_mm+.2,
-                 (23.9,10,z),(1,0,0))
+                 (24.1,10,z),(1,0,0))
     return outer.cut(inner).clean()
 
 def base_thumbwheel():
