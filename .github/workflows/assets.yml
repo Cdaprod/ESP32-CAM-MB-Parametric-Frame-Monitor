@@ -5,6 +5,15 @@ on:
       - V011 complete parametric CAD assembly, clearance and release
     types: [completed]
   pull_request:
+  push:
+    branches: [main]
+    paths:
+      - 'README.md'
+      - 'VERSION'
+      - 'docs/**'
+      - 'tests/test_repo_assets.py'
+      - 'tests/test_viewer_current.py'
+      - '.github/workflows/assets.yml'
   workflow_dispatch:
 permissions:
   contents: read
