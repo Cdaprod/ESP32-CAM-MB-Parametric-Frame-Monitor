@@ -2,7 +2,7 @@ name: Current release and asset integrity
 on:
   workflow_run:
     workflows:
-      - V010 complete parametric CAD assembly, clearance and release
+      - V011 complete parametric CAD assembly, clearance and release
     types: [completed]
   pull_request:
   workflow_dispatch:
