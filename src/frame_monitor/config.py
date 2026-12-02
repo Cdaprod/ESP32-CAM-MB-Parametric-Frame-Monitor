@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class MonitorConfig:
-    release: str = "V011"
+    release: str = "V012"
     cable_diameter_mm: float = 3.2
     clip_bore_mm: float = 3.8
     clip_outer_radius_mm: float = 3.55
